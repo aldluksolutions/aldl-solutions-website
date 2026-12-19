@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b43">
+  <title>ALDL Solutions | Glazing, Locksmithing & Property Maintenance</title>
+  <meta name="description" content="ALDL Solutions provides glazing, locksmithing, carpentry and general building maintenance for domestic and commercial customers. Request a quote or send photos of the job.">
+  <meta property="og:title" content="ALDL Solutions | Practical property solutions">
+  <meta property="og:description" content="Glazing, locksmithing, carpentry and general building maintenance. Tell us what you need and request a quote.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/aldl-logo.png">
+  <style>
+    :root{--teal:#087f88;--deep:#073b43;--red:#d9232e;--ink:#17272b;--muted:#607176;--pale:#eff7f7;--line:#dce7e8;--white:#fff;--shadow:0 16px 45px rgba(4,42,48,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6;background:#fff}a{color:inherit}img{max-width:100%;display:block}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--deep);color:#e9f5f5;font-size:.88rem}.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}.topbar a{text-decoration:none}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:160px}.brand img{width:145px;height:70px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{text-decoration:none;font-weight:650;font-size:.94rem}.navlinks a:hover{color:var(--teal)}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:white!important;text-decoration:none;border:0;border-radius:8px;padding:13px 19px;font-weight:750;cursor:pointer;transition:.2s}.navcta:hover,.btn:hover{background:#b91d27;transform:translateY(-1px)}.btn.secondary{background:var(--deep)}.btn.outline{background:transparent;color:var(--deep)!important;border:1px solid #a9c5c8}.menu-toggle{display:none;background:white;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:1.1rem}
+    .hero{background:radial-gradient(circle at 85% 15%,rgba(8,127,136,.16),transparent 30%),linear-gradient(120deg,#f2f8f8,#fff 58%);padding:76px 0 70px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}.eyebrow:before{content:"";width:25px;height:3px;background:var(--red);border-radius:2px}.hero h1{font-size:clamp(2.55rem,5vw,4.55rem);line-height:1.05;letter-spacing:-.045em;color:var(--deep);margin:18px 0}.hero h1 span{color:var(--teal)}.hero p.lead{font-size:1.16rem;color:#4e6267;max-width:630px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 20px}.micro{font-size:.9rem;color:var(--muted)}.hero-art{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);position:relative}.hero-art img{width:100%;max-height:390px;object-fit:contain}.hero-art:after{content:"";position:absolute;inset:12px;border:1px solid rgba(8,127,136,.12);border-radius:15px;pointer-events:none}
+    .truststrip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:white}.trustgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 0}.trustitem{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--deep)}.trusticon{width:38px;height:38px;display:grid;place-items:center;background:var(--pale);border-radius:50%;color:var(--teal);font-size:1.15rem}
+    section{padding:82px 0}.section-head{max-width:720px;margin-bottom:38px}.section-head h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.12;letter-spacing:-.035em;color:var(--deep);margin:12px 0}.section-head p{color:var(--muted);font-size:1.05rem}.services{background:#f7fafa}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.service-card{background:white;border:1px solid var(--line);border-radius:14px;padding:25px 22px;box-shadow:0 7px 24px rgba(4,42,48,.035)}.service-card .symbol{width:48px;height:48px;border-radius:12px;background:#eaf5f5;color:var(--teal);display:grid;place-items:center;font-size:1.45rem;margin-bottom:17px}.service-card h3{margin:0 0 8px;color:var(--deep);font-size:1.13rem}.service-card p{margin:0;color:var(--muted);font-size:.95rem}.service-card a{display:inline-block;margin-top:17px;color:var(--teal);font-weight:750;text-decoration:none}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.feature-panel{background:var(--deep);color:white;border-radius:20px;padding:34px}.feature-panel h3{font-size:1.55rem;line-height:1.2;margin:0 0 15px}.feature-panel p{color:#d0e2e4}.checklist{list-style:none;padding:0;margin:22px 0 0}.checklist li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid rgba(255,255,255,.13)}.checklist li:before{content:"✓";position:absolute;left:0;color:#5ed0c8;font-weight:900}.copy h2{font-size:clamp(2rem,3.3vw,2.8rem);line-height:1.12;color:var(--deep);letter-spacing:-.035em;margin:12px 0 18px}.copy p{color:var(--muted)}
+    .quote{background:linear-gradient(140deg,#f0f7f7,#fff)}.quote-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:45px;align-items:start}.quote-intro{position:sticky;top:120px}.quote-intro h2{font-size:clamp(2.1rem,3.5vw,3rem);line-height:1.1;color:var(--deep);letter-spacing:-.04em;margin:12px 0}.quote-intro p{color:var(--muted)}.contact-points{margin-top:25px;display:grid;gap:13px}.contact-points a{text-decoration:none;color:var(--deep);font-weight:750}.form-card{background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}.form-card h3{margin:0 0 6px;color:var(--deep);font-size:1.45rem}.form-card>p{color:var(--muted);margin:0 0 24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-weight:750;font-size:.91rem;color:#294247}.field input,.field select,.field textarea{width:100%;border:1px solid #cbdadb;border-radius:8px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:125px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(8,127,136,.14);border-color:var(--teal)}.hint{font-size:.82rem;color:var(--muted)}.filebox{padding:12px;background:#f7fafa;border:1px dashed #9bbabc;border-radius:8px}.consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}.consent input{margin-top:5px}.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}.form-note{font-size:.82rem;color:var(--muted);margin-top:13px}
+    .pricing{background:white}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.price-card{border:1px solid var(--line);border-radius:15px;padding:26px}.price-card h3{color:var(--deep);margin:0 0 10px}.price{font-size:2rem;font-weight:850;color:var(--teal);letter-spacing:-.04em}.price-card p{color:var(--muted);font-size:.94rem}.price-card.featured{border-top:4px solid var(--red);box-shadow:var(--shadow)}.fineprint{font-size:.86rem;color:var(--muted);margin-top:20px}
+    .coverage{background:var(--pale)}.coveragebox{display:flex;justify-content:space-between;gap:35px;align-items:center;background:white;border:1px solid var(--line);border-radius:18px;padding:32px}.coveragebox h2{color:var(--deep);font-size:2rem;line-height:1.15;margin:0 0 10px}.coveragebox p{color:var(--muted);margin:0;max-width:690px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}.faq article{border:1px solid var(--line);border-radius:12px;padding:21px}.faq h3{margin:0 0 8px;color:var(--deep);font-size:1.05rem}.faq p{margin:0;color:var(--muted);font-size:.94rem}
+    footer{background:#062f36;color:#eaf4f4;padding:48px 0 22px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px}.footer-logo{width:175px;background:white;border-radius:8px;padding:5px}.footer-grid p,.footer-grid a{color:#c5d8da}.footer-grid a{display:block;text-decoration:none;margin:7px 0}.footer-grid h3{font-size:1rem;color:white}.copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:30px;padding-top:18px;color:#b5ccce;font-size:.84rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:900px){.hero-grid,.split,.quote-grid{grid-template-columns:1fr}.hero-art{max-width:560px}.cards{grid-template-columns:repeat(2,1fr)}.quote-intro{position:static}.price-grid{grid-template-columns:1fr 1fr}.navlinks{gap:14px}.navlinks a{font-size:.88rem}}
+    @media(max-width:650px){.wrap{width:min(100% - 30px,1160px)}.topbar .wrap{justify-content:center;text-align:center}.nav{min-height:70px}.brand img{width:125px;height:60px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;left:0;right:0;top:70px;background:white;padding:18px 22px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:7px 0}.navcta{display:none}.hero{padding:48px 0}.hero-grid{gap:30px}.hero h1{font-size:2.65rem}.hero-art{padding:12px}.trustgrid{grid-template-columns:1fr;gap:12px}.trustitem{font-size:.94rem}section{padding:60px 0}.cards,.price-grid,.faq{grid-template-columns:1fr}.form-card{padding:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.coveragebox{display:block;padding:25px}.coveragebox .btn{margin-top:20px}.footer-grid{grid-template-columns:1fr;gap:22px}.copyright{display:block}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Glazing · Locksmithing · Carpentry · General Building Maintenance</span><span><a href="tel:07546341149">07546 341149</a> &nbsp;|&nbsp; <a href="mailto:aldluksolutions@gmail.com">aldluksolutions@gmail.com</a></span></div></div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#home" aria-label="ALDL Solutions home"><img src="assets/aldl-logo.png" alt="ALDL Solutions logo"></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#quote">Request a quote</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="navcta" href="#quote">Get a quote <span>→</span></a>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="wrap hero-grid">
+      <div><span class="eyebrow">Practical property solutions</span><h1>One call for your <span>property repairs.</span></h1>
+        <p class="lead">From glazing repairs and locksmithing to carpentry and general building maintenance, ALDL Solutions helps domestic and commercial customers get the job sorted.</p>
+        <div class="hero-actions"><a class="btn" href="#quote">Request a quote <span>→</span></a><a class="btn secondary" href="https://wa.me/447546341149?text=Hi%20ALDL%20Solutions%2C%20I%27d%20like%20to%20enquire%20about%20a%20job." target="_blank" rel="noopener">WhatsApp us</a></div>
+        <p class="micro">Not sure where to start? Tell us what’s happened or send a few photos. We’ll come back to you with the next step.</p>
+      </div>
+      <div class="hero-art"><img src="assets/aldl-logo.png" alt="ALDL Solutions — glazing, locksmithing, carpentry and property maintenance"></div>
+    </div></section>
+    <div class="truststrip"><div class="wrap trustgrid">
+      <div class="trustitem"><span class="trusticon">⌂</span>Domestic & commercial work</div>
+      <div class="trustitem"><span class="trusticon">▧</span>Photo-based quote enquiries</div>
+      <div class="trustitem"><span class="trusticon">✓</span>Work agreed before it starts</div>
+    </div></div>
+    <section class="services" id="services"><div class="wrap">
+      <div class="section-head"><span class="eyebrow">What we do</span><h2>Multi-trade help, without the runaround.</h2><p>Glazing is at the heart of ALDL Solutions, supported by a range of property repair and maintenance services.</p></div>
+      <div class="cards">
+        <article class="service-card"><div class="symbol">▧</div><h3>Glazing</h3><p>Broken glass, replacement panes, window repairs and making unsafe glazing secure.</p><a href="#quote">Enquire about glazing →</a></article>
+        <article class="service-card"><div class="symbol">⌑</div><h3>Locksmithing</h3><p>Lock and door-related repairs, replacements and practical security maintenance.</p><a href="#quote">Enquire about locksmithing →</a></article>
+        <article class="service-card"><div class="symbol">⚒</div><h3>Carpentry</h3><p>General carpentry repairs, adjustments, fittings and associated property work.</p><a href="#quote">Enquire about carpentry →</a></article>
+        <article class="service-card"><div class="symbol">⌂</div><h3>Building maintenance</h3><p>General repairs and upkeep for homes, rental properties and commercial premises.</p><a href="#quote">Enquire about maintenance →</a></article>
+      </div>
+    </div></section>
+    <section id="about"><div class="wrap split">
+      <div class="copy"><span class="eyebrow">A straightforward approach</span><h2>Clear communication. Sensible solutions. No surprises.</h2><p>Every job is different. We’ll listen to what you need, ask for the details that matter and explain the proposed work and costs before you commit.</p><p>For suitable smaller repairs, photos can help us assess the work and provide a quote without an initial visit. If a proper assessment is needed in person, we’ll explain any attendance charge before arranging it.</p><a class="btn secondary" href="#quote">Tell us about your job</a></div>
+      <aside class="feature-panel"><h3>How it works</h3><p>A simple process from first message to completed work.</p><ul class="checklist"><li>Send an enquiry or WhatsApp message.</li><li>Share photos and a description where possible.</li><li>We’ll confirm whether we can quote remotely or need to assess the job.</li><li>You’ll know what’s included and what it will cost before work proceeds.</li></ul></aside>
+    </div></section>
+    <section class="pricing" id="pricing"><div class="wrap">
+      <div class="section-head"><span class="eyebrow">Pricing & quotations</span><h2>Know what you’re agreeing to.</h2><p>We aim to price the actual job rather than apply one charge to every type of repair.</p></div>
+      <div class="price-grid">
+        <article class="price-card"><h3>Small repairs</h3><div class="price">Fixed quote</div><p>For suitable jobs such as handles, hinges and adjustments, send photos and a description. Where the work can be assessed accurately, we’ll provide a price before booking.</p></article>
+        <article class="price-card featured"><h3>Standard attendance</h3><div class="price">£65</div><p>Local attendance, travel and up to one hour of labour for the single agreed job or problem. Any additional or unrelated work will be discussed and priced separately before it is carried out.</p></article>
+        <article class="price-card"><h3>Emergency glazing</h3><div class="price">£280–£500</div><p>Indicative range depending on glass size, access and complexity. The agreed price will cover the emergency attendance and appropriate make-safe work; replacement glazing is quoted separately.</p></article>
+      </div>
+      <p class="fineprint">Replacement glazing is quoted separately. If you instruct ALDL Solutions to complete the permanent replacement, our return attendance and installation labour will be included in the agreed replacement quotation. Glass, materials, specialist equipment, access arrangements and any additional labour or tradespeople will be itemised and agreed in advance. Prices shown are guide charges and will be confirmed for your particular job before work is booked.</p>
+    </div></section>
+    <section class="coverage" id="coverage"><div class="wrap coveragebox"><div><span class="eyebrow">Where we work</span><h2>Based around Croydon. Wider coverage for the right job.</h2><p>We take on local work across Croydon and surrounding areas, and can consider jobs further afield across England and the UK where the work and travel arrangements make sense. Tell us the postcode and what you need.</p></div><a class="btn" href="#quote">Check availability</a></div></section>
+    <section class="quote" id="quote"><div class="wrap quote-grid">
+      <div class="quote-intro"><span class="eyebrow">Start here</span><h2>Tell us what needs doing.</h2><p>Complete the form and, if you can, attach up to three photos. The more detail you provide, the easier it is for us to understand the job and advise on the next step.</p>
+        <div class="contact-points"><a href="tel:07546341149">☎ &nbsp;07546 341149</a><a href="mailto:aldluksolutions@gmail.com">✉ &nbsp;aldluksolutions@gmail.com</a><a href="https://wa.me/447546341149" target="_blank" rel="noopener">◉ &nbsp;Message us on WhatsApp</a></div>
+      </div>
+      <div class="form-card"><h3>Request a quote</h3><p>We’ll use these details to respond to your enquiry.</p>
+        <form name="quote-enquiry" method="POST" action="/success.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+          <input type="hidden" name="form-name" value="quote-enquiry">
+          <p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email"></div>
+            <div class="field"><label for="postcode">Job postcode *</label><input id="postcode" name="postcode" autocomplete="postal-code" required></div>
+            <div class="field"><label for="customer-type">Customer type *</label><select id="customer-type" name="customer-type" required><option value="">Please select</option><option>Domestic</option><option>Commercial</option><option>Landlord / property manager</option></select></div>
+            <div class="field"><label for="service">Service required *</label><select id="service" name="service" required><option value="">Please select</option><option>Glazing</option><option>Emergency glazing / make-safe</option><option>Locksmithing</option><option>Carpentry</option><option>General building maintenance</option><option>Multiple trades / other</option></select></div>
+            <div class="field full"><label for="description">Describe the work *</label><textarea id="description" name="description" required placeholder="What has happened? What needs repairing or replacing? Include sizes or access details if known."></textarea></div>
+            <div class="field full"><label for="photos">Add photos (up to 3)</label><input class="filebox" id="photos" name="photos" type="file" accept="image/*" multiple><span class="hint">Photos are optional but can help us assess smaller repairs. Maximum 3 image files.</span></div>
+            <div class="field full"><label for="timing">When is the work needed?</label><select id="timing" name="timing"><option value="">Please select</option><option>As soon as possible</option><option>Within a few days</option><option>Within 1–2 weeks</option><option>Flexible / planning ahead</option></select></div>
+            <div class="field full"><label class="consent"><input type="checkbox" name="privacy-consent" value="Agreed" required><span>I agree that ALDL Solutions may use the details I provide to respond to this enquiry. Please see the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label></div>
+          </div>
+          <div class="form-actions"><button class="btn" type="submit">Send enquiry <span>→</span></button><a class="btn outline" href="https://wa.me/447546341149?text=Hi%20ALDL%20Solutions%2C%20I%27d%20like%20to%20discuss%20a%20job." target="_blank" rel="noopener">Use WhatsApp instead</a></div>
+          <p class="form-note">Please don’t include payment details or other sensitive personal information. Sending an enquiry does not book a visit or commit you to the work.</p>
+        </form>
+      </div>
+    </div></section>
+    <section id="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Contact ALDL Solutions</span><h2>Need to talk it through?</h2><p>Call, email or WhatsApp. If you’re sending a message about a repair, include your postcode and a photo if possible.</p></div>
+      <div class="cards">
+        <article class="service-card"><div class="symbol">☎</div><h3>Call</h3><p>Speak to us about the job and availability.</p><a href="tel:07546341149">07546 341149 →</a></article>
+        <article class="service-card"><div class="symbol">✉</div><h3>Email</h3><p>Send details, measurements or supporting information.</p><a href="mailto:aldluksolutions@gmail.com">aldluksolutions@gmail.com →</a></article>
+        <article class="service-card"><div class="symbol">◉</div><h3>WhatsApp</h3><p>Useful for quick messages and sharing job photos.</p><a href="https://wa.me/447546341149" target="_blank" rel="noopener">Open WhatsApp →</a></article>
+        <article class="service-card"><div class="symbol">▤</div><h3>Online enquiry</h3><p>Send the details through the secure website enquiry form.</p><a href="#quote">Go to quote form →</a></article>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><div class="footer-grid">
+    <div><img class="footer-logo" src="assets/aldl-logo.png" alt="ALDL Solutions"><p>Glazing, locksmithing, carpentry and general building maintenance for domestic and commercial customers.</p></div>
+    <div><h3>Explore</h3><a href="#services">Services</a><a href="#pricing">Pricing & quotations</a><a href="#coverage">Areas covered</a><a href="#quote">Request a quote</a></div>
+    <div><h3>Get in touch</h3><a href="tel:07546341149">07546 341149</a><a href="mailto:aldluksolutions@gmail.com">aldluksolutions@gmail.com</a><a href="https://wa.me/447546341149" target="_blank" rel="noopener">WhatsApp</a><a href="privacy.html">Privacy notice</a></div>
+  </div><div class="copyright"><span>© <span id="year"></span> ALDL Solutions. All rights reserved.</span><span>Clear quotes. Practical property solutions.</span></div></div></footer>
+  <script>
+    const toggle=document.querySelector('.menu-toggle'), nav=document.querySelector('.navlinks');
+    toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰'});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('photos').addEventListener('change',e=>{if(e.target.files.length>3){alert('Please choose no more than 3 photos.');e.target.value='';}});
+  </script>
+</body></html>
