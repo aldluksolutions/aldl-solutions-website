@@ -96,6 +96,8 @@ function updateProductFields(){
  document.querySelectorAll('.single-only').forEach(el=>el.classList.toggle('hidden',!single));
 }
 $('singleType').addEventListener('change',updateSingleThickness);
+document.querySelectorAll('.polished-edge').forEach(el=>el.addEventListener('change',()=>{if(el.checked){const other=document.querySelector('.bevelled-edge[value="'+el.value+'"]');if(other)other.checked=false;}}));
+document.querySelectorAll('.bevelled-edge').forEach(el=>el.addEventListener('change',()=>{if(el.checked){const other=document.querySelector('.polished-edge[value="'+el.value+'"]');if(other)other.checked=false;}}));
 $('unitMode').addEventListener('change',updateProductFields);
 updateSingleThickness();updateProductFields();
 function calculate(){
@@ -103,7 +105,7 @@ function calculate(){
  if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
  const area=w*h/1000000,spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('spacerColour').value,build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
  let base=null,thickness=0,description='',glassRate=0;
- if(mode==='single'){thickness=Number($('singleThickness').value)||0;description='Single pane · '+$('singleType').selectedOptions[0].textContent;glassRate=ALDL_CUSTOMER_ESTIMATE.singlePanePerM2;}
+ if(mode==='single'){thickness=Number($('singleThickness').value)||0;description='Single pane · '+$('singleType').selectedOptions[0].textContent;glassRate=$('singleType').value==='float'?(ALDL_CUSTOMER_ESTIMATE.singleFloatPerM2[thickness]||0):0;}
  else if(build==='standard'){base=rates.standard;thickness=8;description='4/4 clear sealed unit';}
  else if(build==='lam64'){base=rates.lam64;thickness=12.8;description='6.4 laminated / 6.4 laminated sealed unit';}
  else if(build==='lam68'){base=rates.lam68;thickness=10.8;description='6.8 laminated / 4mm soft-coat sealed unit';}
@@ -114,13 +116,13 @@ function calculate(){
  const supply=mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery);
  const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim();
  const polishedEdges=[...document.querySelectorAll('.polished-edge:checked')].map(x=>x.value),bevelledEdges=[...document.querySelectorAll('.bevelled-edge:checked')].map(x=>x.value),holes=number('drilledHoles'),radii=number('cornerRadii'),cutouts=number('cutOuts'),shaped=$('shapedProfile').checked;
- if(holes>100||radii>4||cutouts>20){alert('Check fabrication quantities.');return}
+ if(holes<0||holes>100||radii<0||radii>4||cutouts<0||cutouts>20){alert('Check fabrication quantities.');return}
  const polishedLength=(polishedEdges.filter(x=>x==='top'||x==='bottom').length*w+polishedEdges.filter(x=>x==='left'||x==='right').length*h)/1000,bevelledLength=(bevelledEdges.filter(x=>x==='top'||x==='bottom').length*w+bevelledEdges.filter(x=>x==='left'||x==='right').length*h)/1000;
  const fabricationCharge=(polishedLength*ALDL_CUSTOMER_ESTIMATE.polishedEdgePerM+bevelledLength*ALDL_CUSTOMER_ESTIMATE.bevelledEdgePerM+holes*ALDL_CUSTOMER_ESTIMATE.drilledHoleEach+radii*ALDL_CUSTOMER_ESTIMATE.radiusCornerEach+cutouts*ALDL_CUSTOMER_ESTIMATE.cutOutEach)*qty;
  const fabricationSelected=fabrication.length>0||polishedEdges.length>0||bevelledEdges.length>0||holes>0||radii>0||cutouts>0||shaped;
  const work=$('work').value,fit=work==='supply'?0:rates.fit*qty,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0;
  const unitWeight=thickness>0?area*thickness*2.5:null,weight=unitWeight===null?null:unitWeight*qty,extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0,manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
- const shapedCharge=shaped&&supply!==null?supply*ALDL_CUSTOMER_ESTIMATE.shapedProfileSurchargePercent/100:0;
+ const shapedCharge=shaped&&supply!==null?Math.max(0,supply-delivery)*ALDL_CUSTOMER_ESTIMATE.shapedProfileSurchargePercent/100:0;
  const total=supply===null||disposal===null||fabrication.includes('Notches')?null:supply+fit+hack+disposal+manpower+fabricationCharge+shapedCharge;
  $('supplyPrice').textContent=supply===null?'Manual quotation required':money(supply);$('jobPrice').textContent=total===null?'Manual quotation required':money(total);
  const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'To be confirmed':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
