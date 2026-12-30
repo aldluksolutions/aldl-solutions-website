@@ -46,7 +46,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field sealed-only"><label for="spacerColour">Spacer colour</label><select id="spacerColour"><option value="silver" selected>Silver</option><option value="black">Black</option><option value="white">White</option><option value="grey">Grey</option><option value="bronze">Bronze</option><option value="other">Other / confirm</option></select></div>
 <div class="field sealed-only"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
 <div class="field sealed-only"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
-<div class="field sealed-only"><label for="delivery">Delivery</label><select id="delivery"><option value="yes">Supplier delivery</option><option value="no">Collection / delivery not charged</option></select></div>
+<div class="check sealed-only"><input type="checkbox" id="delivery" checked><label for="delivery">Include supplier delivery (£32.50)</label></div>
 </div>
 <div class="check"><input type="checkbox" id="safety"><label for="safety">Safety glazing may be required (door, adjacent to door, low-level or other critical location)</label></div>
 <div class="check"><input type="checkbox" id="special"><label for="special">Toughened, gas, lead, Georgian bars, unusual shape or other specialist specification</label></div>
@@ -111,7 +111,7 @@ function calculate(){
  else if(build==='lam68'){base=rates.lam68;thickness=10.8;description='6.8 laminated / 4mm soft-coat sealed unit';}
  const extras=(mode==='sealed'?((spacer==='warm'?rates.warm:0)+(lowe==='yes'&&build!=='lam68'?rates.lowe:0)+(surface==='obscure'?rates.obscure:surface==='satin'?rates.satin:surface==='lowiron'?rates.lowiron:0)):0);
  const spacerManual=mode==='sealed'&&(spacerSize!==16||spacerColour!=='silver');
- const delivery=mode==='sealed'&&$('delivery').value==='yes'?rates.delivery:0;
+ const delivery=mode==='sealed'&&$('delivery').checked?rates.delivery:0;
  const areaCharge=mode==='sealed'?Math.max(area,rates.minimum):area;
  const supply=mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery);
  const work=$('work').value,fit=work==='supply'?0:rates.fit,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0,total=supply===null||disposal===null?null:supply+fit+hack+disposal;
