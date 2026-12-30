@@ -97,7 +97,9 @@ function updateProductFields(){
 }
 $('singleType').addEventListener('change',updateSingleThickness);
 $('unitMode').addEventListener('change',updateProductFields);
-updateSingleThickness();updateProductFields();
+function updateDisposalForWork(){const supplyOnly=$('work').value==='supply';$('disposal').checked=!supplyOnly;$('disposal').disabled=!supplyOnly;}
+$('work').addEventListener('change',updateDisposalForWork);
+updateSingleThickness();updateProductFields();updateDisposalForWork();
 function calculate(){
  const w=number('width'),h=number('height'),qty=number('quantity'),mode=$('unitMode').value;
  if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
