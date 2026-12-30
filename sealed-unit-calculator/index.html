@@ -2,74 +2,164 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sealed Unit Estimate Calculator | ALDL Solutions</title>
+<title>Sealed Unit Calculator | ALDL Solutions</title>
 <style>
-:root{--navy:#10283f;--teal:#20a6a1;--red:#d64b50;--ink:#172b3a;--muted:#607181;--line:#dce4e9;--bg:#f3f6f8}
+:root{--navy:#10283f;--teal:#20a6a1;--red:#c94c52;--ink:#172b3a;--muted:#607181;--line:#dce4e9;--bg:#f3f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:white;padding:24px 18px}header .inner,main{max-width:760px;margin:auto}header strong{font-size:1.35rem;letter-spacing:.02em}header p{margin:4px 0 0;color:#d6e4ed}
-main{padding:20px 14px 44px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 15px;box-shadow:0 3px 14px #10283f0a}
-h1{font-size:1.45rem;margin:0 0 6px;color:var(--navy)}h2{font-size:1.08rem;margin:0 0 14px;color:var(--navy)}.intro{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:5px}input,select{width:100%;padding:12px;border:1px solid #c8d3db;border-radius:9px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus{outline:2px solid #20a6a155;border-color:var(--teal)}.hint{font-size:.8rem;color:var(--muted);margin:5px 0 0}.full{grid-column:1/-1}
-.choice{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0}.choice input{width:auto;margin-top:5px}.choice label{margin:0;font-weight:550}
-button{width:100%;border:0;border-radius:10px;background:var(--teal);color:#062b32;font-weight:750;font-size:1rem;padding:14px;margin-top:12px}
-.result{display:none}.pricegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price{background:#f1f7f7;border:1px solid #d5e9e8;border-radius:10px;padding:14px}.price small{display:block;color:var(--muted)}.price strong{display:block;font-size:1.55rem;color:var(--navy);margin-top:5px}.warning{border-left:4px solid var(--red);padding:10px 12px;background:#fff6f5;border-radius:5px;font-size:.88rem;margin-top:13px}.muted{color:var(--muted);font-size:.86rem}.breakdown{font-size:.9rem;margin-top:14px}.breakdown div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
-@media(max-width:520px){.grid,.pricegrid{grid-template-columns:1fr}.full{grid-column:auto}}
+header{background:var(--navy);color:#fff;padding:22px 16px}header>div,main{max-width:850px;margin:auto}header strong{font-size:1.3rem;letter-spacing:.03em}header p{margin:3px 0 0;color:#d6e4ed}
+main{padding:18px 13px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #10283f0a}
+h1{font-size:1.5rem;color:var(--navy);margin:0 0 5px}h2{font-size:1.08rem;color:var(--navy);margin:0 0 13px}.muted,.hint{color:var(--muted);font-size:.86rem}.muted{margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;margin:0;background:#e4ebef;color:var(--navy)}.tabs button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid #c8d3db;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #20a6a155;border-color:var(--teal)}.full{grid-column:1/-1}
+.check{display:flex;gap:9px;align-items:flex-start;margin:10px 0}.check input{width:auto;margin-top:5px}.check label{font-weight:550;margin:0}
+button{border:0;border-radius:9px;background:var(--teal);color:#062b32;font-weight:750;font-size:1rem;padding:13px 15px;cursor:pointer}
+.primary{width:100%;margin-top:14px}.pricebox{background:#f0f7f7;border:1px solid #d4e9e8;border-radius:11px;padding:15px}.pricebox small{display:block;color:var(--muted)}.pricebox strong{display:block;font-size:1.7rem;color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.breakdown{margin-top:12px;font-size:.9rem}.breakdown div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.warning{background:#fff6f5;border-left:4px solid var(--red);padding:10px 12px;margin-top:10px;border-radius:5px;font-size:.88rem}
+.hidden{display:none!important}.internal-note{background:#fff7e8;border:1px solid #f1d7a8;padding:11px;border-radius:8px;font-size:.86rem;margin-bottom:13px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
+@media(max-width:540px){.grid,.two{grid-template-columns:1fr}.full{grid-column:auto}.tabs button{font-size:.9rem;padding:11px 8px}}
 </style>
 </head>
 <body>
-<header><div class="inner"><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></header>
+<header><div><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></header>
 <main>
-<section class="panel"><h1>Sealed unit estimate</h1><p class="intro">Enter the approximate unit size and specification to see an initial guide price for supply only or supply with fitting.</p>
-<p class="muted">This is a development calculator. Material rates are provisional test figures and must be replaced with verified supplier prices before customer use.</p></section>
-<section class="panel"><h2>1. Unit details</h2><div class="grid">
-<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="895"></div>
-<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1900"></div>
-<div class="field"><label for="glass">Glass makeup</label><select id="glass"><option value="4">4mm / 4mm clear</option><option value="6">6mm / 6mm clear</option><option value="8">8mm / 8mm clear</option><option value="10">10mm / 10mm clear</option><option value="lam">Laminated / mixed (manual check)</option></select></div>
-<div class="field"><label for="spacer">Cavity (mm)</label><select id="spacer"><option>6</option><option>8</option><option selected>16</option><option> warm-edge 18</option><option>20</option></select></div>
-<div class="field full"><label for="finish">Glass option</label><select id="finish"><option value="1">Standard clear</option><option value="1.18">Low-E (provisional uplift)</option><option value="1.3">Toughened (provisional uplift)</option><option value="1.45">Other / special (manual confirmation)</option></select></div>
-</div></section>
-<section class="panel"><h2>2. Work required</h2>
-<div class="choice"><input type="radio" name="work" id="supply" value="supply" checked><label for="supply">Supply only — sealed unit supplied, no fitting</label></div>
-<div class="choice"><input type="radio" name="work" id="bead" value="bead"><label for="bead">Supply and fit — remove/reinstall beads (straightforward)</label></div>
-<div class="choice"><input type="radio" name="work" id="hack" value="hack"><label for="hack">Supply and fit — hack out / remove old unit and fit replacement</label></div>
-<div class="grid" style="margin-top:12px"><div class="field"><label for="helpers">Additional helpers required</label><select id="helpers"><option value="0">None / solo if suitable</option><option value="1">1 helper</option><option value="2">2 helpers</option><option value="3">3 helpers</option></select></div>
-<div class="field"><label for="disposal">Old unit disposal</label><select id="disposal"><option value="0">Not included</option><option value="1">Add disposal allowance (confirm)</option></select></div></div>
-<p class="hint">Helper and disposal amounts are provisional allowances only. Access, weight, lifting route and equipment need checking.</p>
-<button id="calculate" type="button">Calculate indicative estimate</button>
+<section class="panel">
+<h1>Sealed unit calculator</h1>
+<p class="muted">Build an indicative customer estimate or review the underlying costs for an ALDL quotation.</p>
+<div class="tabs"><button type="button" class="active" id="customerTab">Customer estimate</button><button type="button" id="internalTab">ALDL internal</button></div>
+<div class="internal-note" id="internalWarning">Development version only. The internal view is not password-protected. Do not publish this combined page as a public tool until the internal calculator is separated or properly access-controlled.</div>
 </section>
-<section class="panel result" id="result" aria-live="polite"><h2>Indicative estimate</h2><div class="pricegrid">
-<div class="price"><small>Supply only</small><strong id="supplyPrice">—</strong></div>
-<div class="price"><small>Supply + fitting</small><strong id="fitPrice">—</strong></div></div>
-<div id="details" class="breakdown"></div><div id="alerts"></div>
-<p class="muted">No booking or order is created by this calculator. ALDL Solutions will verify the measurements, glass specification, supplier cost, delivery, access, handling and disposal before issuing a final itemised quotation. No bespoke unit will be ordered and no work will begin until the final quotation is accepted.</p></section>
-</main><footer>ALDL Solutions · Indicative estimates only</footer>
-<script src="pricing.js"></script><script>
-const £=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
-document.getElementById('calculate').addEventListener('click',()=>{
- const w=Number(document.getElementById('width').value),h=Number(document.getElementById('height').value);
- if(!(w>=100&&w<=4000&&h>=100&&h<=4000)){alert('Please enter valid dimensions between 100mm and 4000mm.');return}
- const area=w*h/1e6,glass=document.getElementById('glass').value,finish=Number(document.getElementById('finish').value),work=document.querySelector('input[name=work]:checked').value,helpers=Number(document.getElementById('helpers').value),disposal=Number(document.getElementById('disposal').value);
- const cfg=ALDL_PRICING;
- const rate=glass==='lam'?cfg.materialRatePerM2*1.35:cfg.materialRatePerM2*(glass==='4'?1:glass==='6'?1.25:glass==='8'?1.5:1.8);
- const base= Math.max(cfg.minimumGlassPrice,area*rate*finish);
- const markup=base*cfg.glassMarkupPercent/100;
- const supply=base+markup+cfg.deliveryAllowance;
- const labour=work==='bead'?cfg.beadLabour:work==='hack'?cfg.hackOutLabour:0;
- const helperCost=helpers*cfg.helperAllowance;
- const disposalCost=disposal?cfg.disposalAllowance:0;
- const fitted=supply+labour+helperCost+disposalCost;
- const gramsPerM2=glass==='lam'?0:(glass==='4'?20:glass==='6'?30:glass==='8'?40:50);
- const estimatedKg=area*gramsPerM2;
- document.getElementById('supplyPrice').textContent=£(supply);
- document.getElementById('fitPrice').textContent=£(fitted);
- document.getElementById('details').innerHTML='<div><span>Unit area</span><b>'+area.toFixed(2)+' m²</b></div><div><span>Provisional glass cost</span><b>'+£(base)+'</b></div><div><span>Glass markup</span><b>'+£(markup)+'</b></div><div><span>Delivery allowance</span><b>'+£(cfg.deliveryAllowance)+'</b></div><div><span>Fitting labour</span><b>'+£(labour)+'</b></div><div><span>Helper allowance ('+helpers+')</span><b>'+£(helperCost)+'</b></div><div><span>Disposal allowance</span><b>'+£(disposalCost)+'</b></div>';
- let alerts=[];
- if(glass==='lam')alerts.push('Laminated or mixed glass selected: actual weight and supplier specification must be confirmed manually.');
- if(estimatedKg>cfg.personalHandlingReviewKg||glass==='8'||glass==='10')alerts.push('Potentially heavy unit: do not assume solo handling. Confirm actual finished weight, access, lifting method and assistance before quoting.');
- if(area>1)alerts.push('Larger than 1m²: fitting labour and handling need a manual review; the displayed labour is only a provisional starting allowance.');
- if(work==='hack')alerts.push('Hack-out work may involve making good, frame condition and additional time. Confirm scope before issuing a final quote.');
- if(helpers)alerts.push('Helper allowance is provisional and may need to change if more people, specialist equipment or access arrangements are required.');
- document.getElementById('alerts').innerHTML=alerts.map(x=>'<div class="warning">'+x+'</div>').join('');
- document.getElementById('result').style.display='block';
-});
-</script></body></html>
+<section class="panel">
+<h2>1. Unit details</h2>
+<div class="grid">
+<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="900"></div>
+<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1200"></div>
+<div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
+<div class="field"><label for="build">Glass construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">4mm clear / cavity / 6.4mm laminated</option><option value="lam68">4mm clear / cavity / 6.8mm laminated</option><option value="custom">Other / custom construction (manual price)</option></select></div>
+<div class="field"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
+<div class="field"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
+<div class="field"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
+<div class="field"><label for="delivery">Delivery</label><select id="delivery"><option value="yes">Supplier delivery</option><option value="no">Collection / delivery not charged</option></select></div>
+</div>
+<div class="check"><input type="checkbox" id="safety"><label for="safety">Safety glazing may be required (door, adjacent to door, low-level or other critical location)</label></div>
+<div class="check"><input type="checkbox" id="special"><label for="special">Toughened, gas, lead, Georgian bars, unusual shape or other specialist specification</label></div>
+</section>
+<section class="panel">
+<h2>2. Work required</h2>
+<div class="field"><label for="work">Choose the work</label><select id="work"><option value="supply">Supply only</option><option value="fit">Supply and fit (straightforward bead removal/refit)</option><option value="hack">Supply, fit and hack-out old unit</option></select></div>
+<div class="check"><input type="checkbox" id="disposal"><label for="disposal">Old unit disposal required (manual allowance to be confirmed)</label></div>
+<div class="check"><input type="checkbox" id="help"><label for="help">Additional person / specialist lifting equipment may be required</label></div>
+<button type="button" class="primary" id="calculate">Calculate estimate</button>
+</section>
+<section class="panel hidden" id="results" aria-live="polite">
+<h2 id="resultHeading">Indicative estimate</h2>
+<div class="two">
+<div class="pricebox"><small>Supply only</small><strong id="supplyPrice">—</strong></div>
+<div class="pricebox"><small>Selected job estimate</small><strong id="jobPrice">—</strong></div>
+</div>
+<div class="breakdown" id="breakdown"></div>
+<div id="warnings"></div>
+<p class="muted" style="margin-top:14px">Estimate only. Final price depends on confirmed measurements, exact unit build-up, supplier quotation, delivery, access, handling and disposal. No order or appointment is created here. ALDL Solutions must confirm the final written quotation before work or ordering begins.</p>
+</section>
+<section class="panel hidden" id="internalPanel">
+<h2>ALDL cost and pricing controls</h2>
+<p class="muted">Change these provisional values as you confirm supplier prices and ALDL charges. Changes apply to this calculation only and are not saved.</p>
+<div class="grid">
+<div class="field"><label for="rateStandard">Standard 4/4 supplier rate (£/m², ex VAT)</label><input id="rateStandard" type="number" step=".01" value="45.45"></div>
+<div class="field"><label for="rateLam64">6.4mm laminated unit rate (£/m², ex VAT)</label><input id="rateLam64" type="number" step=".01" value="134.91"></div>
+<div class="field"><label for="rateLam68">6.8mm laminated unit rate (£/m², ex VAT)</label><input id="rateLam68" type="number" step=".01" value="127.67"></div>
+<div class="field"><label for="vat">Supplier VAT (%)</label><input id="vat" type="number" step=".1" value="20"></div>
+<div class="field"><label for="minimum">Minimum chargeable area per unit (m²)</label><input id="minimum" type="number" step=".01" value="0.3"></div>
+<div class="field"><label for="warmRate">Warm-edge uplift (£/m² ex VAT)</label><input id="warmRate" type="number" step=".01" value="6.08"></div>
+<div class="field"><label for="loweRate">Low-E uplift (£/m² ex VAT)</label><input id="loweRate" type="number" step=".01" value="7.09"></div>
+<div class="field"><label for="obscureRate">Obscure uplift (£/m² ex VAT)</label><input id="obscureRate" type="number" step=".01" value="22.97"></div>
+<div class="field"><label for="satinRate">Satin uplift (£/m² ex VAT)</label><input id="satinRate" type="number" step=".01" value="22.97"></div>
+<div class="field"><label for="lowironRate">Low-iron uplift (£/m² ex VAT)</label><input id="lowironRate" type="number" step=".01" value="16.54"></div>
+<div class="field"><label for="deliveryCost">Delivery per order (£ inc VAT)</label><input id="deliveryCost" type="number" step=".01" value="25"></div>
+<div class="field"><label for="markup">Markup on supplier costs (%)</label><input id="markup" type="number" step=".1" value="35"></div>
+<div class="field"><label for="fitLabour">Straightforward fitting labour (£)</label><input id="fitLabour" type="number" step=".01" value="50"></div>
+<div class="field"><label for="hackLabour">Hack-out labour addition (£)</label><input id="hackLabour" type="number" step=".01" value="150"></div>
+<div class="field"><label for="disposalCost">Disposal allowance (£)</label><input id="disposalCost" type="number" step=".01" value="0"></div>
+</div>
+<p class="muted" style="margin-top:12px">Supplier figures are from Local Glass's published list dated 29 December 2026. Supplier rates are before VAT; the calculator adds VAT to reflect ALDL's purchase cost while not VAT registered. Markup, fitting and hack-out amounts are provisional working settings, not locked ALDL prices.</p>
+</section>
+<section class="panel">
+<p class="muted">Supplier reference: <a href="https://localglass.co.uk/replacement-sealed-units/" target="_blank" rel="noopener">Local Glass — replacement sealed unit pricing</a>. Rates checked 29 December 2026. Supplier prices can change; confirm the exact specification and order price before quoting.</p>
+</section>
+</main>
+<footer>ALDL Solutions · Development calculator · Estimates subject to confirmation</footer>
+<script src="pricing.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
+let mode='customer';
+function setMode(next){
+ mode=next;
+ $('customerTab').classList.toggle('active',mode==='customer');
+ $('internalTab').classList.toggle('active',mode==='internal');
+ $('internalPanel').classList.toggle('hidden',mode!=='internal');
+ $('internalWarning').classList.toggle('hidden',mode!=='internal');
+ $('resultHeading').textContent=mode==='customer'?'Indicative customer estimate':'ALDL internal cost and quote estimate';
+}
+$('customerTab').addEventListener('click',()=>setMode('customer'));
+$('internalTab').addEventListener('click',()=>setMode('internal'));
+function number(id){return Number($(id).value)||0}
+function calculate(){
+const w=number('width'),h=number('height'),qty=number('quantity');
+if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
+const build=$('build').value,spacer=$('spacer').value,surface=$('surface').value,lowe=$('lowe').value,work=$('work').value;
+const area=w*h/1000000,chargeArea=Math.max(area,number('minimum')),vat=number('vat')/100;
+let baseRate=build==='standard'?number('rateStandard'):build==='lam64'?number('rateLam64'):build==='lam68'?number('rateLam68'):null;
+let optionRate=0;
+if(spacer==='warm')optionRate+=number('warmRate');
+if(lowe==='yes')optionRate+=number('loweRate');
+if(surface==='obscure')optionRate+=number('obscureRate');
+if(surface==='satin')optionRate+=number('satinRate');
+if(surface==='lowiron')optionRate+=number('lowironRate');
+const supplierUnitNet=baseRate===null?null:chargeArea*(baseRate+optionRate);
+const supplierUnitsInc=supplierUnitNet===null?null:supplierUnitNet*(1+vat)*qty;
+const delivery=$('delivery').value==='yes'?number('deliveryCost'):0;
+const supplierTotal=supplierUnitsInc===null?null:supplierUnitsInc+delivery;
+const markup=number('markup')/100;
+const markedMaterials=supplierTotal===null?null:supplierTotal*(1+markup);
+const fit=work==='supply'?0:number('fitLabour');
+const hack=work==='hack'?number('hackLabour'):0;
+const disposal=$('disposal').checked?number('disposalCost'):0;
+const jobTotal=markedMaterials===null?null:markedMaterials+fit+hack+disposal;
+const paneMm=build==='standard'?8:build==='lam64'?10.4:build==='lam68'?10.8:null;
+const weight= paneMm===null?null:area*paneMm*2.5*qty;
+$('supplyPrice').textContent=supplierTotal===null?'Manual supplier quote':money(markedMaterials);
+$('jobPrice').textContent=jobTotal===null?'Manual quote required':money(jobTotal);
+let rows=[];
+rows.push(['Actual glass area per unit',area.toFixed(3)+' m²']);
+rows.push(['Chargeable area per unit',chargeArea.toFixed(3)+' m²']);
+rows.push(['Quantity',String(qty)]);
+rows.push(['Estimated finished glass weight',weight===null?'Manual confirmation':weight.toFixed(1)+' kg total']);
+if(supplierTotal!==null){
+rows.push(['Glass and options incl. supplier VAT',money(supplierUnitsInc)]);
+rows.push(['Delivery',money(delivery)]);
+rows.push(['Supplier cost total',money(supplierTotal)]);
+rows.push(['Provisional markup',money(supplierTotal*markup)]);
+}
+rows.push(['Fitting labour',money(fit)]);
+rows.push(['Hack-out addition',money(hack)]);
+rows.push(['Disposal allowance',money(disposal)]);
+$('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+let warnings=[];
+if(baseRate===null)warnings.push('No verified online rate is loaded for this custom construction. Obtain a supplier price before issuing any estimate.');
+if($('safety').checked)warnings.push('Safety-glazing requirement selected. Confirm the applicable safety-glass specification and location before ordering; this calculator does not determine Building Regulations compliance.');
+if($('special').checked)warnings.push('Specialist/toughened specification selected. No specialist surcharge is assumed. Obtain a confirmed supplier quotation.');
+if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Weight is an estimate based on glass thickness only; confirm actual unit weight, dimensions, access, lifting route, equipment and competent assistance. The 35kg trigger is an internal review prompt, not a safe lifting limit.');
+if(area>2.5)warnings.push('Large unit: supplier acceptance, maximum dimensions, transport and handling must be checked.');
+if($('disposal').checked&&disposal===0)warnings.push('Disposal is selected but its allowance is currently £0. Add a real cost before issuing a final quote.');
+warnings.push('All prices are provisional. Confirm supplier specification, price, delivery and lead time before sending a final quote.');
+$('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');
+$('results').classList.remove('hidden');
+}
+$('calculate').addEventListener('click',calculate);
+})();
+</script>
+</body></html>
