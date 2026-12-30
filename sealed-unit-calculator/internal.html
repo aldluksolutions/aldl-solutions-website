@@ -6,7 +6,7 @@
 <style>
 :root{--navy:#10283f;--teal:#20a6a1;--red:#c94c52;--ink:#172b3a;--muted:#607181;--line:#dce4e9;--bg:#f3f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:22px 16px}header>div,main{max-width:850px;margin:auto}header strong{font-size:1.3rem;letter-spacing:.03em}header p{margin:3px 0 0;color:#d6e4ed}
+header{background:var(--red);color:#fff;padding:16px}header>div,main{max-width:850px;margin:auto}header .brand{display:flex;align-items:center;gap:14px}header .brand img{width:76px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}header strong{display:block;font-size:1.3rem;letter-spacing:.03em;color:var(--teal)}header p{margin:3px 0 0;color:#fff}
 main{padding:18px 13px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #10283f0a}
 h1{font-size:1.5rem;color:var(--navy);margin:0 0 5px}h2{font-size:1.08rem;color:var(--navy);margin:0 0 13px}.muted,.hint{color:var(--muted);font-size:.86rem}.muted{margin:0 0 12px}
 .tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;margin:0;background:#e4ebef;color:var(--navy)}.tabs button.active{background:var(--navy);color:#fff}
@@ -23,7 +23,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 </style>
 </head>
 <body>
-<header><div><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></header>
+<header><div class="brand"><img src="https://aldlsolutions.co.uk/9536AD1E-6F23-4CD4-966D-869764FBD7EC.png" alt="ALDL Solutions logo"><div><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></div></header>
 <main>
 <section class="panel">
 <h1>ALDL internal sealed unit calculator</h1>
@@ -85,10 +85,10 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field"><label for="satinRate">Satin uplift (£/m² ex VAT)</label><input id="satinRate" type="number" step=".01" value="22.97"></div>
 <div class="field"><label for="lowironRate">Low-iron uplift (£/m² ex VAT)</label><input id="lowironRate" type="number" step=".01" value="16.54"></div>
 <div class="field"><label for="deliveryCost">Delivery per order (£ inc VAT)</label><input id="deliveryCost" type="number" step=".01" value="25"></div>
-<div class="field"><label for="markup">Markup on supplier costs (%)</label><input id="markup" type="number" step=".1" value="35"></div>
+<div class="field"><label for="markup">Markup on glass and supplier materials (%)</label><input id="markup" type="number" step=".1" value="25"></div>
 <div class="field"><label for="fitLabour">Straightforward fitting labour (£)</label><input id="fitLabour" type="number" step=".01" value="50"></div>
 <div class="field"><label for="hackLabour">Hack-out labour addition (£)</label><input id="hackLabour" type="number" step=".01" value="150"></div>
-<div class="field"><label for="disposalCost">Disposal allowance (£)</label><input id="disposalCost" type="number" step=".01" value="0"></div>
+<div class="field"><label for="disposalCost">Disposal allowance (£, up to 1m²)</label><input id="disposalCost" type="number" step=".01" value="15"></div>
 </div>
 <p class="muted" style="margin-top:12px">Supplier figures are from Local Glass's published list dated 29 December 2026. Supplier rates are before VAT; the calculator adds VAT to reflect ALDL's purchase cost while not VAT registered. Markup, fitting and hack-out amounts are provisional working settings, not locked ALDL prices.</p>
 </section>
@@ -185,6 +185,7 @@ if(mode==='single'&&$('singleThickness').value==='other')warnings.push('Other la
 if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before ordering.');
 if($('special').checked||$('singleType').value==='other')warnings.push('Specialist specification needs supplier confirmation.');
 if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Confirm actual weight, access, lifting route and competent assistance; the 35kg prompt is not a safe lifting limit.');
+if($('disposal').checked&&area*qty>1)warnings.push('Disposal exceeds the £15 up-to-1m² allowance. Assess size, weight and the agreed waste route, then adjust the internal allowance before quoting.');
 if(area>2.5)warnings.push('Large glass area: supplier acceptance, transport and handling must be checked.');
 if($('disposal').checked&&disposal===0)warnings.push('Disposal is selected but its allowance is £0.');
 warnings.push('All prices are provisional. Confirm exact specification, supplier price, delivery, measurements and handling before issuing a final quotation.');
