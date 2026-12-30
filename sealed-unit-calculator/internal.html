@@ -35,8 +35,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field"><label for="unitMode">Glass product</label><select id="unitMode"><option value="sealed">Double-glazed sealed unit</option><option value="single">Single pane glass cut to size</option></select></div>
 <p class="muted">Enter the sealed-unit dimensions where known, not the frame opening. If the old unit is still fitted, treat measurements as estimates until ALDL confirms them. No glass will be ordered from unverified measurements.</p>
 <div class="grid">
-<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="900"></div>
-<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1200"></div>
+<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" value="900"></div>
+<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" value="1200"></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
 <div class="field sealed-only"><label for="build">Sealed-unit construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Custom two-pane specification</option></select></div>
 <div class="field sealed-only"><label for="outerType">Outer pane glass type (custom units)</label><select id="outerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field sealed-only"><label for="outerThickness">Outer pane thickness (mm)</label><input id="outerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
@@ -144,7 +144,8 @@ $('unitMode').addEventListener('change',updateProductFields);
 updateSingleThickness();updateProductFields();
 function calculate(){
 const w=number('width'),h=number('height'),qty=number('quantity'),mode=$('unitMode').value;
-if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
+if(w<100||h<100||qty<1||qty>100){alert('Enter width and height of at least 100mm, and quantity between 1 and 100.');return}
+const oversized=w>4000||h>4000;
 const area=w*h/1000000,vat=number('vat')/100,markup=number('markup')/100,work=$('work').value;
 const spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('spacerColour').value;
 const build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
@@ -168,12 +169,13 @@ const polishedLength=(polishedEdges.filter(x=>x==='top'||x==='bottom').length*w+
 const fabricationNet=(polishedLength*12+bevelledLength*28+holes*9+radii*7+cutouts*28)*qty;
 if(shaped&&glassNet!==null)glassNet*=1.5;
 if(glassNet!==null)glassNet+=fabricationNet;
+if(oversized||cutouts>0||shaped||fabrication.includes('Notches'))glassNet=null;
 const supplierCostNet=glassNet===null?null:glassNet*(1+vat)+delivery;
 const marked=supplierCostNet===null?null:supplierCostNet*(1+markup);
 const fit=work==='supply'?0:number('fitLabour')*qty,hack=work==='hack'?number('hackLabour'):0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?number('disposalCost'):null):0;
 const unitWeight=glassThickness>0?area*glassThickness*cfg.glassDensityKgPerM2PerMm:null,weight=unitWeight===null?null:unitWeight*qty,extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0,manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
 const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim(),fabricationSelected=fabrication.length>0||polishedEdges.length>0||bevelledEdges.length>0||holes>0||radii>0||cutouts>0||shaped;
-const total=marked===null||disposal===null||fabrication.includes('Notches')?null:marked+fit+hack+disposal+manpower;
+const total=marked===null||disposal===null||oversized||cutouts>0||shaped||fabrication.includes('Notches')?null:marked+fit+hack+disposal+manpower;
 const spacerManual=mode==='sealed'&&(spacerSize<4||spacerSize>50||spacerSize!==16||spacerColour!=='silver');
 const priced=marked!==null&&!spacerManual&&total!==null;
 $('supplyPrice').textContent=priced?money(marked):'Manual supplier quote required';
@@ -183,7 +185,9 @@ if(supplierCostNet!==null){rows.push(['Supplier cost including VAT and delivery'
 rows.push(['Fitting labour ('+qty+' unit(s))',money(fit)],['Hack-out addition',money(hack)],['Additional manpower',extraPeoplePerUnit+' additional person/people per unit × £100 × '+qty+' = '+money(manpower)],['Disposal allowance',disposal===null?'Manual assessment required':money(disposal)]);if(fabricationSelected)rows.push(['Fabrication', 'Polished '+polishedLength.toFixed(2)+'m; bevelled '+bevelledLength.toFixed(2)+'m; '+holes+' holes; '+radii+' radius corners; '+cutouts+' cut-outs; shaped '+(shaped?'yes':'no')+(fabrication.length?' · '+fabrication.join(', '):'')+(fabricationDetails?' — '+fabricationDetails:'')]);
 $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
 const warnings=[];
-if(glassNet===null)warnings.push(mode==='single'?'No confirmed single-pane supplier rate is entered. Add the supplier rate per m² in the internal controls before pricing.':'Custom pane construction needs a supplier quotation; no price has been invented.');
+if(oversized)warnings.push('Oversized glass exceeds the calculator pricing limit of 4000mm on at least one side. Manual quotation required.');
+if(cutouts>0||shaped||fabrication.includes('Notches'))warnings.push('Bespoke fabrication selected. Manual quotation required.');
+if(glassNet===null&&!oversized&&cutouts===0&&!shaped&&!fabrication.includes('Notches'))warnings.push(mode==='single'?'No confirmed single-pane supplier rate is entered. Add the supplier rate per m² in the internal controls before pricing.':'Custom pane construction needs a supplier quotation; no price has been invented.');
 if(spacerManual)warnings.push('This spacer size or colour is not covered by the current baseline rate. Confirm availability and enter any supplier surcharge before quoting.');
 if(mode==='single'&&$('singleType').value==='fire')warnings.push('Pyroguard/fire glass is specialist. Confirm the required E, EW or EI classification, exact product, pane size and approved compatible frame/glazing system with the supplier before quoting.');
 if(mode==='single'&&['toughened','toughened-lam'].includes($('singleType').value))warnings.push('This is made-to-measure glass. Confirm the exact specification, certification where applicable, supplier availability and price before quoting.');
