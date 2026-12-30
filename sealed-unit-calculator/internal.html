@@ -39,6 +39,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
 <div class="field"><label for="build">Glass construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Other / custom construction (manual price)</option></select></div>
 <div class="field"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
+<div class="field"><label for="spacerSize">Spacer width (mm)</label><select id="spacerSize"><option value="16" selected>16mm</option><option value="6">6mm</option><option value="8">8mm</option><option value="10">10mm</option><option value="12">12mm</option><option value="14">14mm</option><option value="18">18mm</option><option value="20">20mm</option><option value="22">22mm</option><option value="24">24mm</option><option value="26">26mm</option><option value="28">28mm</option><option value="30">30mm</option><option value="32">32mm</option><option value="36">36mm</option><option value="other">Other / confirm</option></select></div>
+<div class="field"><label for="spacerColour">Spacer colour</label><select id="spacerColour"><option value="silver" selected>Silver</option><option value="black">Black</option><option value="white">White</option><option value="grey">Grey</option><option value="bronze">Bronze</option><option value="other">Other / confirm</option></select></div>
 <div class="field"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
 <div class="field"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
 <div class="field"><label for="delivery">Delivery</label><select id="delivery"><option value="yes">Supplier delivery</option><option value="no">Collection / delivery not charged</option></select></div>
@@ -117,7 +119,7 @@ function number(id){return Number($(id).value)||0}
 function calculate(){
 const w=number('width'),h=number('height'),qty=number('quantity');
 if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
-const build=$('build').value,spacer=$('spacer').value,surface=$('surface').value,lowe=$('lowe').value,work=$('work').value;
+const build=$('build').value,spacer=$('spacer').value,spacerSize=$('spacerSize').value,spacerColour=$('spacerColour').value,surface=$('surface').value,lowe=$('lowe').value,work=$('work').value;
 const area=w*h/1000000,chargeArea=Math.max(area,number('minimum')),vat=number('vat')/100;
 let baseRate=build==='standard'?number('rateStandard'):build==='lam64'?number('rateLam64'):build==='lam68'?number('rateLam68'):null;
 let optionRate=0;
@@ -126,7 +128,8 @@ if(lowe==='yes'&&build!=='lam68')optionRate+=number('loweRate');
 if(surface==='obscure')optionRate+=number('obscureRate');
 if(surface==='satin')optionRate+=number('satinRate');
 if(surface==='lowiron')optionRate+=number('lowironRate');
-const supplierUnitNet=baseRate===null?null:chargeArea*(baseRate+optionRate);
+const spacerNeedsManual=spacerSize!=='16'||spacerColour!=='silver'||spacerSize==='other'||spacerColour==='other';
+const supplierUnitNet=baseRate===null||spacerNeedsManual?null:chargeArea*(baseRate+optionRate);
 const supplierUnitsInc=supplierUnitNet===null?null:supplierUnitNet*(1+vat)*qty;
 const delivery=$('delivery').value==='yes'?number('deliveryCost'):0;
 const supplierTotal=supplierUnitsInc===null?null:supplierUnitsInc+delivery;
@@ -143,6 +146,9 @@ $('jobPrice').textContent=jobTotal===null?'Manual quote required':money(jobTotal
 let rows=[];
 rows.push(['Actual glass area per unit',area.toFixed(3)+' m²']);
 rows.push(['Chargeable area per unit',chargeArea.toFixed(3)+' m²']);
+rows.push(['Spacer type',spacer==='warm'?'Warm edge':'Aluminium']);
+rows.push(['Spacer width',spacerSize==='other'?'Other / confirm':spacerSize+'mm']);
+rows.push(['Spacer colour',spacerColour==='other'?'Other / confirm':spacerColour]);
 rows.push(['Quantity',String(qty)]);
 rows.push(['Estimated finished glass weight',weight===null?'Manual confirmation':weight.toFixed(1)+' kg total']);
 if(supplierTotal!==null){
@@ -161,6 +167,7 @@ rows.push(['Disposal allowance',money(disposal)]);
 $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
 let warnings=[];
 if(baseRate===null)warnings.push('No verified online rate is loaded for this custom construction. Obtain a supplier price before issuing any estimate.');
+if(spacerNeedsManual)warnings.push('Selected spacer width or colour differs from the currently priced baseline (16mm silver). Obtain a supplier price and update the cost inputs before issuing a final quote.');
 if($('safety').checked)warnings.push('Safety-glazing requirement selected. Confirm the applicable safety-glass specification and location before ordering; this calculator does not determine Building Regulations compliance.');
 if($('special').checked)warnings.push('Specialist/toughened specification selected. No specialist surcharge is assumed. Obtain a confirmed supplier quotation.');
 if(build==='lam68'&&lowe==='yes')warnings.push('The published 6.8mm laminated rate already describes a soft-coat inner pane; no second Low-E uplift has been added. Confirm the exact make-up with the supplier.');
