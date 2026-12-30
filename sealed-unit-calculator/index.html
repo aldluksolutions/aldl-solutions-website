@@ -107,16 +107,21 @@ function calculate(){
  else if(build==='standard'){base=rates.standard;thickness=8;description='4/4 clear sealed unit';}
  else if(build==='lam64'){base=rates.lam64;thickness=12.8;description='6.4 laminated / 6.4 laminated sealed unit';}
  else if(build==='lam68'){base=rates.lam68;thickness=10.8;description='6.8 laminated / 4mm soft-coat sealed unit';}
+ else if(build==='custom'){thickness=number('outerThickness')+number('innerThickness');description='Custom two-pane specification';}
  const extras=(mode==='sealed'?((spacer==='warm'?rates.warm:0)+(lowe==='yes'&&build!=='lam68'?rates.lowe:0)+(surface==='obscure'?rates.obscure:surface==='satin'?rates.satin:surface==='lowiron'?rates.lowiron:0)):0);
  const spacerManual=mode==='sealed'&&(spacerSize!==16||spacerColour!=='silver');
  const delivery=mode==='sealed'&&$('delivery').value==='yes'?rates.delivery:0;
  const areaCharge=mode==='sealed'?Math.max(area,rates.minimum):area;
  const supply=mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery);
- const work=$('work').value,fit=work==='supply'?0:rates.fit,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0,total=supply===null||disposal===null?null:supply+fit+hack+disposal;
- const weight=thickness>0?area*thickness*2.5*qty:null;
+ const work=$('work').value,fit=work==='supply'?0:rates.fit,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0;
+ const unitWeight=thickness>0?area*thickness*2.5:null;
+ const extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0;
+ const manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
+ const total=supply===null||disposal===null?null:supply+fit+hack+disposal+manpower;
+ const weight=unitWeight===null?null:unitWeight*qty;
  $('supplyPrice').textContent=supply===null?'Manual quotation required':money(supply);$('jobPrice').textContent=total===null?'Manual quotation required':money(total);
  const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'To be confirmed':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
- if(supply!==null)rows.push(['Supply estimate including delivery',money(supply)]);if(fit)rows.push(['Fitting estimate',money(fit)]);if(hack)rows.push(['Hack-out addition',money(hack)]);if(disposalSelected)rows.push(['Old glass disposal',disposal===null?'Separate assessment required':money(disposal)]);
+ if(supply!==null)rows.push(['Supply estimate including delivery',money(supply)]);if(fit)rows.push(['Fitting estimate',money(fit)]);if(hack)rows.push(['Hack-out addition',money(hack)]);if(work!=='supply'&&extraPeoplePerUnit>0){rows.push(['Additional manpower',extraPeoplePerUnit+' additional '+(extraPeoplePerUnit===1?'person':'people')+' × £100 × '+qty+' unit(s)']);rows.push(['Manpower charge',money(manpower)]);}if(disposalSelected)rows.push(['Old glass disposal',disposal===null?'Separate assessment required':money(disposal)]);
  $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
  const warnings=[];if(mode==='single'&&glassRate<=0)warnings.push('Single-pane glass is available to specify, but a verified price per m² has not yet been loaded. Manual quotation required.');
  if(mode==='single'&&$('singleType').value==='fire')warnings.push('Pyroguard/fire glass is specialist. Confirm the required E, EW or EI classification, exact product, pane size and approved compatible frame/glazing system with the supplier before quoting.');
@@ -126,7 +131,7 @@ function calculate(){
  if(spacerManual)warnings.push('Selected spacer size or colour needs supplier price confirmation.');
  if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before quoting.');
  if($('special').checked)warnings.push('Specialist specification requires supplier confirmation.');
- if(weight===null||weight>35)warnings.push('Handling review required. ALDL will assess actual weight, access, lifting route and whether competent assistance or lifting equipment is needed.');
+ if(weight===null||unitWeight>30)warnings.push('Handling review required. Estimated weight is '+(unitWeight===null?'unavailable':unitWeight.toFixed(1)+' kg per unit')+'. The calculator adds '+extraPeoplePerUnit+' additional '+(extraPeoplePerUnit===1?'person':'people')+' at £100 each per unit above 30kg, increasing by one person for every further 25kg. ALDL must still assess actual weight, access, lifting route and safe handling before confirming the quote.');
  if(disposalSelected&&disposal===null)warnings.push('Disposal for more than 1m² needs a separate assessment based on size, weight and disposal route.');
  if(area>2.5)warnings.push('Large glass area: dimensions, transport and handling need checking.');
  warnings.push('Indicative estimate only. ALDL must confirm measurements, exact specification and final price before ordering.');
