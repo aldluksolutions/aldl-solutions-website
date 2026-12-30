@@ -31,15 +31,19 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="internal-note">INTERNAL DEVELOPMENT TOOL — do not share this page with customers. Figures and pricing assumptions remain provisional.</div>
 </section>
 <section class="panel">
-<h2>1. Unit details</h2>
+<h2>1. Glass details</h2>
+<div class="field"><label for="unitMode">Glass product</label><select id="unitMode"><option value="sealed">Double-glazed sealed unit</option><option value="single">Single pane glass cut to size</option></select></div>
 <p class="muted">Enter the sealed-unit dimensions where known, not the frame opening. If the old unit is still fitted, treat measurements as estimates until ALDL confirms them. No glass will be ordered from unverified measurements.</p>
 <div class="grid">
 <div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="900"></div>
 <div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1200"></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
-<div class="field"><label for="build">Glass construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Other / custom construction (manual price)</option></select></div>
+<div class="field"><label for="build">Sealed-unit construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Custom two-pane specification</option></select></div>
+<div class="field"><label for="outerType">Outer pane glass type (custom units)</label><select id="outerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field"><label for="outerThickness">Outer pane thickness (mm)</label><input id="outerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
+<div class="field"><label for="innerType">Inner pane glass type (custom units)</label><select id="innerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field"><label for="innerThickness">Inner pane thickness (mm)</label><input id="innerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
+<div class="field"><label for="singleType">Single-pane glass type</label><select id="singleType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field"><label for="singleThickness">Single-pane thickness (mm)</label><input id="singleThickness" type="number" min="2" max="30" step=".1" value="10.8"></div>
 <div class="field"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
-<div class="field"><label for="spacerSize">Spacer width (mm)</label><select id="spacerSize"><option value="16" selected>16mm</option><option value="6">6mm</option><option value="8">8mm</option><option value="10">10mm</option><option value="12">12mm</option><option value="14">14mm</option><option value="18">18mm</option><option value="20">20mm</option><option value="22">22mm</option><option value="24">24mm</option><option value="26">26mm</option><option value="28">28mm</option><option value="30">30mm</option><option value="32">32mm</option><option value="36">36mm</option><option value="other">Other / confirm</option></select></div>
+<div class="field"><label for="spacerSize">Spacer width (mm)</label><input id="spacerSize" type="number" min="4" max="50" step=".5" value="16"></div>
 <div class="field"><label for="spacerColour">Spacer colour</label><select id="spacerColour"><option value="silver" selected>Silver</option><option value="black">Black</option><option value="white">White</option><option value="grey">Grey</option><option value="bronze">Bronze</option><option value="other">Other / confirm</option></select></div>
 <div class="field"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
 <div class="field"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
@@ -69,6 +73,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <h2>ALDL cost and pricing controls</h2>
 <p class="muted">Change these provisional values as you confirm supplier prices and ALDL charges. Changes apply to this calculation only and are not saved.</p>
 <div class="grid">
+<div class="field"><label for="singlePaneRate">Single-pane supplier rate (£/m² ex VAT)</label><input id="singlePaneRate" type="number" step=".01" value="0"></div>
 <div class="field"><label for="rateStandard">Standard 4/4 supplier rate (£/m², ex VAT)</label><input id="rateStandard" type="number" step=".01" value="45.45"></div>
 <div class="field"><label for="rateLam64">6.4mm laminated unit rate (£/m², ex VAT)</label><input id="rateLam64" type="number" step=".01" value="134.91"></div>
 <div class="field"><label for="rateLam68">6.8mm laminated unit rate (£/m², ex VAT)</label><input id="rateLam68" type="number" step=".01" value="127.67"></div>
@@ -117,66 +122,50 @@ let mode='internal';
 $('resultHeading').textContent='ALDL internal cost and quote estimate';
 function number(id){return Number($(id).value)||0}
 function calculate(){
-const w=number('width'),h=number('height'),qty=number('quantity');
+const w=number('width'),h=number('height'),qty=number('quantity'),mode=$('unitMode').value;
 if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
-const build=$('build').value,spacer=$('spacer').value,spacerSize=$('spacerSize').value,spacerColour=$('spacerColour').value,surface=$('surface').value,lowe=$('lowe').value,work=$('work').value;
-const area=w*h/1000000,chargeArea=Math.max(area,number('minimum')),vat=number('vat')/100;
-let baseRate=build==='standard'?number('rateStandard'):build==='lam64'?number('rateLam64'):build==='lam68'?number('rateLam68'):null;
-let optionRate=0;
-if(spacer==='warm')optionRate+=number('warmRate');
-if(lowe==='yes'&&build!=='lam68')optionRate+=number('loweRate');
-if(surface==='obscure')optionRate+=number('obscureRate');
-if(surface==='satin')optionRate+=number('satinRate');
-if(surface==='lowiron')optionRate+=number('lowironRate');
-const spacerNeedsManual=spacerSize!=='16'||spacerColour!=='silver'||spacerSize==='other'||spacerColour==='other';
-const supplierUnitNet=baseRate===null||spacerNeedsManual?null:chargeArea*(baseRate+optionRate);
-const supplierUnitsInc=supplierUnitNet===null?null:supplierUnitNet*(1+vat)*qty;
-const delivery=$('delivery').value==='yes'?number('deliveryCost'):0;
-const supplierTotal=supplierUnitsInc===null?null:supplierUnitsInc+delivery;
-const markup=number('markup')/100;
-const markedMaterials=supplierTotal===null?null:supplierTotal*(1+markup);
-const fit=work==='supply'?0:number('fitLabour');
-const hack=work==='hack'?number('hackLabour'):0;
-const disposal=$('disposal').checked?number('disposalCost'):0;
-const jobTotal=markedMaterials===null?null:markedMaterials+fit+hack+disposal;
-const paneMm=build==='standard'?8:build==='lam64'?12.8:build==='lam68'?10.8:null;
-const weight= paneMm===null?null:area*paneMm*cfg.glassDensityKgPerM2PerMm*qty;
-$('supplyPrice').textContent=supplierTotal===null?'Manual supplier quote':money(markedMaterials);
-$('jobPrice').textContent=jobTotal===null?'Manual quote required':money(jobTotal);
-let rows=[];
-rows.push(['Actual glass area per unit',area.toFixed(3)+' m²']);
-rows.push(['Chargeable area per unit',chargeArea.toFixed(3)+' m²']);
-rows.push(['Spacer type',spacer==='warm'?'Warm edge':'Aluminium']);
-rows.push(['Spacer width',spacerSize==='other'?'Other / confirm':spacerSize+'mm']);
-rows.push(['Spacer colour',spacerColour==='other'?'Other / confirm':spacerColour]);
-rows.push(['Quantity',String(qty)]);
-rows.push(['Estimated finished glass weight',weight===null?'Manual confirmation':weight.toFixed(1)+' kg total']);
-if(supplierTotal!==null){
-if(mode==='internal'){
-rows.push(['Glass and options incl. supplier VAT',money(supplierUnitsInc)]);
-rows.push(['Delivery',money(delivery)]);
-rows.push(['Supplier cost total',money(supplierTotal)]);
-rows.push(['Provisional markup',money(supplierTotal*markup)]);
+const area=w*h/1000000,vat=number('vat')/100,markup=number('markup')/100,work=$('work').value;
+const spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('spacerColour').value;
+const build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
+let baseRate=null,glassNet=null,glassThickness=0,description='';
+if(mode==='single'){
+ const t=number('singleThickness'),type=$('singleType').value,rate=number('singlePaneRate');
+ glassThickness=t;description='Single pane · '+t+'mm '+type;
+ if(t>=2&&t<=30&&rate>0)glassNet=area*rate*qty;
 }else{
-rows.push(['Estimated supply price including delivery',money(markedMaterials)]);
+ if(build==='standard'){baseRate=number('rateStandard');glassThickness=8;description='4/4 clear sealed unit';}
+ if(build==='lam64'){baseRate=number('rateLam64');glassThickness=12.8;description='6.4 laminated / 6.4 laminated sealed unit';}
+ if(build==='lam68'){baseRate=number('rateLam68');glassThickness=10.8;description='6.8 laminated / 4mm soft-coat sealed unit';}
+ if(build==='custom'){glassThickness=number('outerThickness')+number('innerThickness');description=$('outerThickness').value+'mm '+$('outerType').value+' / cavity / '+$('innerThickness').value+'mm '+$('innerType').value;}
+ let extras=0;if(spacer==='warm')extras+=number('warmRate');if(lowe==='yes'&&build!=='lam68')extras+=number('loweRate');
+ if(surface==='obscure')extras+=number('obscureRate');if(surface==='satin')extras+=number('satinRate');if(surface==='lowiron')extras+=number('lowironRate');
+ if(baseRate!==null)glassNet=Math.max(area,number('minimum'))*(baseRate+extras)*qty;
 }
-}
-rows.push(['Fitting labour',money(fit)]);
-rows.push(['Hack-out addition',money(hack)]);
-rows.push(['Disposal allowance',money(disposal)]);
+const delivery=mode==='sealed'&&$('delivery').value==='yes'?number('deliveryCost'):0;
+const supplierCostNet=glassNet===null?null:glassNet*(1+vat)+delivery;
+const marked=supplierCostNet===null?null:supplierCostNet*(1+markup);
+const fit=work==='supply'?0:number('fitLabour'),hack=work==='hack'?number('hackLabour'):0,disposal=$('disposal').checked?number('disposalCost'):0;
+const total=marked===null?null:marked+fit+hack+disposal;
+const weight=glassThickness>0?area*glassThickness*cfg.glassDensityKgPerM2PerMm*qty:null;
+const spacerManual=mode==='sealed'&&(spacerSize<4||spacerSize>50||spacerSize!==16||spacerColour!=='silver');
+const priced=marked!==null&&!spacerManual;
+$('supplyPrice').textContent=priced?money(marked):'Manual supplier quote required';
+$('jobPrice').textContent=priced?money(total):'Manual quote required';
+const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area per pane/unit',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'Confirm thickness':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
+if(supplierCostNet!==null){rows.push(['Supplier cost including VAT and delivery',money(supplierCostNet)]);rows.push(['Price after provisional markup',money(marked)]);}
+rows.push(['Fitting labour',money(fit)],['Hack-out addition',money(hack)],['Disposal allowance',money(disposal)]);
 $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
-let warnings=[];
-if(baseRate===null)warnings.push('No verified online rate is loaded for this custom construction. Obtain a supplier price before issuing any estimate.');
-if(spacerNeedsManual)warnings.push('Selected spacer width or colour differs from the currently priced baseline (16mm silver). Obtain a supplier price and update the cost inputs before issuing a final quote.');
-if($('safety').checked)warnings.push('Safety-glazing requirement selected. Confirm the applicable safety-glass specification and location before ordering; this calculator does not determine Building Regulations compliance.');
-if($('special').checked)warnings.push('Specialist/toughened specification selected. No specialist surcharge is assumed. Obtain a confirmed supplier quotation.');
-if(build==='lam68'&&lowe==='yes')warnings.push('The published 6.8mm laminated rate already describes a soft-coat inner pane; no second Low-E uplift has been added. Confirm the exact make-up with the supplier.');
-if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Weight is an estimate based on glass thickness only; confirm actual unit weight, dimensions, access, lifting route, equipment and competent assistance. The 35kg trigger is an internal review prompt, not a safe lifting limit.');
-if(area>2.5)warnings.push('Large unit: supplier acceptance, maximum dimensions, transport and handling must be checked.');
-if($('disposal').checked&&disposal===0)warnings.push('Disposal is selected but its allowance is currently £0. Add a real cost before issuing a final quote.');
-warnings.push('All prices are provisional. Confirm supplier specification, price, delivery and lead time before sending a final quote.');
-$('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');
-$('results').classList.remove('hidden');
+const warnings=[];
+if(glassNet===null)warnings.push(mode==='single'?'No confirmed single-pane supplier rate is entered. Add the supplier rate per m² in the internal controls before pricing.':'Custom pane construction needs a supplier quotation; no price has been invented.');
+if(spacerManual)warnings.push('This spacer size or colour is not covered by the current baseline rate. Confirm availability and enter any supplier surcharge before quoting.');
+if(mode==='single'&&$('singleType').value==='laminated'&&number('singleThickness')===10.8)warnings.push('10.8mm laminated selected. Confirm the exact laminate make-up and supplier rate.');
+if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before ordering.');
+if($('special').checked||$('singleType').value==='other')warnings.push('Specialist specification needs supplier confirmation.');
+if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Confirm actual weight, access, lifting route and competent assistance; the 35kg prompt is not a safe lifting limit.');
+if(area>2.5)warnings.push('Large glass area: supplier acceptance, transport and handling must be checked.');
+if($('disposal').checked&&disposal===0)warnings.push('Disposal is selected but its allowance is £0.');
+warnings.push('All prices are provisional. Confirm exact specification, supplier price, delivery, measurements and handling before issuing a final quotation.');
+$('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');$('results').classList.remove('hidden');
 }
 $('calculate').addEventListener('click',calculate);
 })();
