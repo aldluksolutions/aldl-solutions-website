@@ -124,7 +124,7 @@ function number(id){return Number($(id).value)||0}
 const singleOptions={
  float:[["4","4mm"],["5","5mm"],["6","6mm"],["8","8mm"],["10","10mm"],["12","12mm"]],
  laminated:[["4.4","4.4mm (2 × 2mm + interlayer)"],["6.4","6.4mm"],["6.8","6.8mm"],["7.2","7.2mm"],["8.8","8.8mm"],["10.8","10.8mm"],["11.5","11.5mm"],["13.5","13.5mm"],["other","Other laminate make-up"]],
- fire:[["specialist","Fire-rated specialist make-up — confirm specification"]],
+ fire:[["7.2","Pyroguard Rapide EW30 — 7.2mm"],["11.4","Pyroguard Rapide EW60 — 11.4mm"],["6","Pyroguard Firesafe — 6mm"],["8","Pyroguard Firesafe — 8mm"],["10","Pyroguard Firesafe — 10mm"],["12","Pyroguard Firesafe — 12mm"],["19","Pyroguard Firesafe — 19mm"],["15","Pyroguard Rapide Plus — 15mm"],["19","Pyroguard Rapide Plus — 19mm"],["23","Pyroguard Rapide Plus — 23mm"],["27","Pyroguard Rapide Plus — 27mm"]],
  toughened:[["4","4mm TXD"],["5","5mm TXD"],["6","6mm TXD"],["8","8mm TXD"],["10","10mm TXD"],["12","12mm TXD"],["15","15mm TXD"],["19","19mm TXD"]],
  "toughened-lam":[["6.4","6.4mm TXD Lam"],["6.8","6.8mm TXD Lam"],["8.8","8.8mm TXD Lam"],["10.8","10.8mm TXD Lam"],["11.5","11.5mm TXD Lam"],["13.5","13.5mm TXD Lam"],["other","Other TXD Lam make-up"]]
 };
@@ -132,7 +132,7 @@ function updateSingleThickness(){
  const type=$('singleType').value,select=$('singleThickness'),previous=select.value;
  select.innerHTML=singleOptions[type].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
  if(singleOptions[type].some(o=>o[0]===previous))select.value=previous;
- $('singleThicknessHint').textContent=type==='toughened'?'TXD is made to measure; supplier specification and availability must be confirmed.':type==='toughened-lam'?'TXD Lam is made to measure; confirm the exact laminate build-up with the supplier.':type==='fire'?'Fire-rated glass is specialist and requires the fire-rating/classification and supplier confirmation.':type==='laminated'?'Select the laminate make-up; “Other” requires a manual supplier quotation.':'Select the required float-glass thickness.';
+ $('singleThicknessHint').textContent=type==='toughened'?'TXD is made to measure; supplier specification and availability must be confirmed.':type==='toughened-lam'?'TXD Lam is made to measure; confirm the exact laminate build-up with the supplier.':type==='fire'?'Fire-rated Pyroguard requires confirmation of the exact product, fire classification, dimensions and approved glazing system.':type==='laminated'?'Select the laminate make-up; “Other” requires a manual supplier quotation.':'Select the required float-glass thickness.';
 }
 function updateProductFields(){
  const single=$('unitMode').value==='single';
@@ -179,7 +179,8 @@ $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><
 const warnings=[];
 if(glassNet===null)warnings.push(mode==='single'?'No confirmed single-pane supplier rate is entered. Add the supplier rate per m² in the internal controls before pricing.':'Custom pane construction needs a supplier quotation; no price has been invented.');
 if(spacerManual)warnings.push('This spacer size or colour is not covered by the current baseline rate. Confirm availability and enter any supplier surcharge before quoting.');
-if(mode==='single'&&['fire','toughened','toughened-lam'].includes($('singleType').value))warnings.push('This is made-to-measure or specialist glass. Confirm the exact specification, certification where applicable, supplier availability and price before quoting.');
+if(mode==='single'&&$('singleType').value==='fire')warnings.push('Pyroguard/fire glass is specialist. Confirm the required E, EW or EI classification, exact product, pane size and approved compatible frame/glazing system with the supplier before quoting.');
+if(mode==='single'&&['toughened','toughened-lam'].includes($('singleType').value))warnings.push('This is made-to-measure glass. Confirm the exact specification, certification where applicable, supplier availability and price before quoting.');
 if(mode==='single'&&$('singleThickness').value==='other')warnings.push('Other laminate make-up requires a manual supplier quotation.');
 if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before ordering.');
 if($('special').checked||$('singleType').value==='other')warnings.push('Specialist specification needs supplier confirmation.');
