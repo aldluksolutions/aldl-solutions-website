@@ -1,2 +1,2 @@
 /* Customer-facing estimate rates only. Does not contain supplier cost inputs or markup controls. All displayed prices are provisional pending ALDL approval. */
-const ALDL_CUSTOMER_ESTIMATE = Object.freeze({ standard:73.629, laminated64:218.5542, laminated68:206.8254, warmEdge:9.8496, lowE:11.484, obscure:37.2114, satin:37.2114, lowIron:26.7948, delivery:33.75, fitting:50, hackOut:150, minimumAreaM2:0.30, singlePanePerM2:0 });
+const ALDL_CUSTOMER_ESTIMATE = Object.freeze({ standard:73.629, laminated64:218.5542, laminated68:206.8254, warmEdge:9.8496, lowE:11.484, obscure:37.2114, satin:37.2114, lowIron:26.7948, delivery:33.75, fitting:50, hackOut:150, minimumAreaM2:0.30, singlePanePerM2:0, singlePanePerM2:0 });
