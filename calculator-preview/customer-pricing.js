@@ -1,2 +1,2 @@
-/* Customer-facing estimate rates only. Does not contain supplier cost inputs or markup controls. All displayed prices are provisional pending ALDL approval. */
-const ALDL_CUSTOMER_ESTIMATE = Object.freeze({ standard:68.175, laminated64:202.365, laminated68:191.505, warmEdge:9.12, lowE:10.635, obscure:34.455, satin:34.455, lowIron:24.81, delivery:31.25, fitting:50, hackOut:150, disposal:15, minimumAreaM2:0.30, singlePanePerM2:0 });
+/* Customer-facing estimate rates. Glass/material and supplier-delivery rates include the 30% materials and travel allowance. Labour and disposal remain separate and do not receive this uplift. All displayed prices are provisional pending ALDL approval. */
+const ALDL_CUSTOMER_ESTIMATE = Object.freeze({ standard:70.902, laminated64:210.4596, laminated68:199.1652, warmEdge:9.4848, lowE:11.0604, obscure:35.8332, satin:35.8332, lowIron:25.8024, delivery:32.50, fitting:50, hackOut:150, disposal:15, minimumAreaM2:0.30, singlePanePerM2:0 });
