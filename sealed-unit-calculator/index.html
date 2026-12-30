@@ -70,7 +70,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 (function(){
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
-const rates={standard:73.629,lam64:218.5542,lam68:206.8254,warm:9.8496,lowe:11.484,obscure:37.2114,satin:37.2114,lowiron:26.7948,delivery:33.75,fit:50,hack:150,minimum:.30};
+const rates={standard:ALDL_CUSTOMER_ESTIMATE.standard,lam64:ALDL_CUSTOMER_ESTIMATE.laminated64,lam68:ALDL_CUSTOMER_ESTIMATE.laminated68,warm:ALDL_CUSTOMER_ESTIMATE.warmEdge,lowe:ALDL_CUSTOMER_ESTIMATE.lowE,obscure:ALDL_CUSTOMER_ESTIMATE.obscure,satin:ALDL_CUSTOMER_ESTIMATE.satin,lowiron:ALDL_CUSTOMER_ESTIMATE.lowIron,delivery:ALDL_CUSTOMER_ESTIMATE.delivery,fit:ALDL_CUSTOMER_ESTIMATE.fitting,hack:ALDL_CUSTOMER_ESTIMATE.hackOut,minimum:ALDL_CUSTOMER_ESTIMATE.minimumAreaM2};
 function number(id){return Number($(id).value)||0}
 function calculate(){
  const w=number('width'),h=number('height'),qty=number('quantity');
