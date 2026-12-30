@@ -38,16 +38,16 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="900"></div>
 <div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1200"></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
-<div class="field"><label for="build">Sealed-unit construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Custom two-pane specification</option></select></div>
-<div class="field"><label for="outerType">Outer pane glass type (custom units)</label><select id="outerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field"><label for="outerThickness">Outer pane thickness (mm)</label><input id="outerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
-<div class="field"><label for="innerType">Inner pane glass type (custom units)</label><select id="innerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field"><label for="innerThickness">Inner pane thickness (mm)</label><input id="innerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
-<div class="field"><label for="singleType">Single-pane glass type</label><select id="singleType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field"><label for="singleThickness">Single-pane thickness (mm)</label><input id="singleThickness" type="number" min="2" max="30" step=".1" value="10.8"></div>
-<div class="field"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
-<div class="field"><label for="spacerSize">Spacer width (mm)</label><input id="spacerSize" type="number" min="4" max="50" step=".5" value="16"></div>
-<div class="field"><label for="spacerColour">Spacer colour</label><select id="spacerColour"><option value="silver" selected>Silver</option><option value="black">Black</option><option value="white">White</option><option value="grey">Grey</option><option value="bronze">Bronze</option><option value="other">Other / confirm</option></select></div>
-<div class="field"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
-<div class="field"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
-<div class="field"><label for="delivery">Delivery</label><select id="delivery"><option value="yes">Supplier delivery</option><option value="no">Collection / delivery not charged</option></select></div>
+<div class="field sealed-only"><label for="build">Sealed-unit construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Custom two-pane specification</option></select></div>
+<div class="field sealed-only"><label for="outerType">Outer pane glass type (custom units)</label><select id="outerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field sealed-only"><label for="outerThickness">Outer pane thickness (mm)</label><input id="outerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
+<div class="field sealed-only"><label for="innerType">Inner pane glass type (custom units)</label><select id="innerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field sealed-only"><label for="innerThickness">Inner pane thickness (mm)</label><input id="innerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
+<div class="field single-only"><label for="singleType">Single-pane glass type</label><select id="singleType"><option value="float">Float glass</option><option value="laminated">Laminated glass</option><option value="fire">Fire-rated glass</option><option value="toughened">Toughened glass (TXD)</option><option value="toughened-lam">Toughened laminated glass (TXD Lam)</option></select></div><div class="field single-only"><label for="singleThickness">Glass thickness / laminate make-up</label><select id="singleThickness"></select><p class="hint" id="singleThicknessHint">Choose the required glass thickness.</p></div>
+<div class="field sealed-only"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
+<div class="field sealed-only"><label for="spacerSize">Spacer width (mm)</label><input id="spacerSize" type="number" min="4" max="50" step=".5" value="16"></div>
+<div class="field sealed-only"><label for="spacerColour">Spacer colour</label><select id="spacerColour"><option value="silver" selected>Silver</option><option value="black">Black</option><option value="white">White</option><option value="grey">Grey</option><option value="bronze">Bronze</option><option value="other">Other / confirm</option></select></div>
+<div class="field sealed-only"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
+<div class="field sealed-only"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
+<div class="field sealed-only"><label for="delivery">Delivery</label><select id="delivery"><option value="yes">Supplier delivery</option><option value="no">Collection / delivery not charged</option></select></div>
 </div>
 <div class="check"><input type="checkbox" id="safety"><label for="safety">Safety glazing may be required (door, adjacent to door, low-level or other critical location)</label></div>
 <div class="check"><input type="checkbox" id="special"><label for="special">Toughened, gas, lead, Georgian bars, unusual shape or other specialist specification</label></div>
@@ -121,6 +121,27 @@ const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).
 let mode='internal';
 $('resultHeading').textContent='ALDL internal cost and quote estimate';
 function number(id){return Number($(id).value)||0}
+const singleOptions={
+ float:[["4","4mm"],["5","5mm"],["6","6mm"],["8","8mm"],["10","10mm"],["12","12mm"]],
+ laminated:[["4.4","4.4mm (2 × 2mm + interlayer)"],["6.4","6.4mm"],["6.8","6.8mm"],["7.2","7.2mm"],["8.8","8.8mm"],["10.8","10.8mm"],["11.5","11.5mm"],["13.5","13.5mm"],["other","Other laminate make-up"]],
+ fire:[["specialist","Fire-rated specialist make-up — confirm specification"]],
+ toughened:[["4","4mm TXD"],["5","5mm TXD"],["6","6mm TXD"],["8","8mm TXD"],["10","10mm TXD"],["12","12mm TXD"],["15","15mm TXD"],["19","19mm TXD"]],
+ "toughened-lam":[["6.4","6.4mm TXD Lam"],["6.8","6.8mm TXD Lam"],["8.8","8.8mm TXD Lam"],["10.8","10.8mm TXD Lam"],["11.5","11.5mm TXD Lam"],["13.5","13.5mm TXD Lam"],["other","Other TXD Lam make-up"]]
+};
+function updateSingleThickness(){
+ const type=$('singleType').value,select=$('singleThickness'),previous=select.value;
+ select.innerHTML=singleOptions[type].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+ if(singleOptions[type].some(o=>o[0]===previous))select.value=previous;
+ $('singleThicknessHint').textContent=type==='toughened'?'TXD is made to measure; supplier specification and availability must be confirmed.':type==='toughened-lam'?'TXD Lam is made to measure; confirm the exact laminate build-up with the supplier.':type==='fire'?'Fire-rated glass is specialist and requires the fire-rating/classification and supplier confirmation.':type==='laminated'?'Select the laminate make-up; “Other” requires a manual supplier quotation.':'Select the required float-glass thickness.';
+}
+function updateProductFields(){
+ const single=$('unitMode').value==='single';
+ document.querySelectorAll('.sealed-only').forEach(el=>el.classList.toggle('hidden',single));
+ document.querySelectorAll('.single-only').forEach(el=>el.classList.toggle('hidden',!single));
+}
+$('singleType').addEventListener('change',updateSingleThickness);
+$('unitMode').addEventListener('change',updateProductFields);
+updateSingleThickness();updateProductFields();
 function calculate(){
 const w=number('width'),h=number('height'),qty=number('quantity'),mode=$('unitMode').value;
 if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
@@ -129,9 +150,9 @@ const spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('s
 const build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
 let baseRate=null,glassNet=null,glassThickness=0,description='';
 if(mode==='single'){
- const t=number('singleThickness'),type=$('singleType').value,rate=number('singlePaneRate');
- glassThickness=t;description='Single pane · '+t+'mm '+type;
- if(t>=2&&t<=30&&rate>0)glassNet=area*rate*qty;
+ const raw=$('singleThickness').value,type=$('singleType').value,rate=number('singlePaneRate'),t=Number(raw)||0;
+ glassThickness=t;description='Single pane · '+$('singleType').selectedOptions[0].textContent;
+ if((type==='float'||type==='laminated')&&t>=2&&t<=30&&rate>0)glassNet=area*rate*qty;
 }else{
  if(build==='standard'){baseRate=number('rateStandard');glassThickness=8;description='4/4 clear sealed unit';}
  if(build==='lam64'){baseRate=number('rateLam64');glassThickness=12.8;description='6.4 laminated / 6.4 laminated sealed unit';}
@@ -158,7 +179,8 @@ $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><
 const warnings=[];
 if(glassNet===null)warnings.push(mode==='single'?'No confirmed single-pane supplier rate is entered. Add the supplier rate per m² in the internal controls before pricing.':'Custom pane construction needs a supplier quotation; no price has been invented.');
 if(spacerManual)warnings.push('This spacer size or colour is not covered by the current baseline rate. Confirm availability and enter any supplier surcharge before quoting.');
-if(mode==='single'&&$('singleType').value==='laminated'&&number('singleThickness')===10.8)warnings.push('10.8mm laminated selected. Confirm the exact laminate make-up and supplier rate.');
+if(mode==='single'&&['fire','toughened','toughened-lam'].includes($('singleType').value))warnings.push('This is made-to-measure or specialist glass. Confirm the exact specification, certification where applicable, supplier availability and price before quoting.');
+if(mode==='single'&&$('singleThickness').value==='other')warnings.push('Other laminate make-up requires a manual supplier quotation.');
 if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before ordering.');
 if($('special').checked||$('singleType').value==='other')warnings.push('Specialist specification needs supplier confirmation.');
 if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Confirm actual weight, access, lifting route and competent assistance; the 35kg prompt is not a safe lifting limit.');
