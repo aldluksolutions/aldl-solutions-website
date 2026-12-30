@@ -34,8 +34,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field"><label for="unitMode">Glass product</label><select id="unitMode"><option value="sealed">Double-glazed sealed unit</option><option value="single">Single pane glass cut to size</option></select></div>
 <p class="muted">Enter the glass dimensions in millimetres. For sealed units, use the sealed-unit dimensions rather than the frame opening. Treat unverified measurements as estimates; no glass will be ordered until ALDL confirms them.</p>
 <div class="grid">
-<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="900"></div>
-<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1200"></div>
+<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" value="900"></div>
+<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" value="1200"></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
 <div class="field sealed-only"><label for="build">Sealed-unit construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Custom two-pane specification</option></select></div>
 <div class="field sealed-only"><label for="outerType">Outer pane glass type (custom units)</label><select id="outerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field sealed-only"><label for="outerThickness">Outer pane thickness (mm)</label><input id="outerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
@@ -65,6 +65,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 </div>
 <div class="breakdown" id="breakdown"></div>
 <div id="warnings"></div>
+<a id="manualEnquiry" class="primary hidden" style="display:block;text-align:center;text-decoration:none" href="#">Email ALDL about this enquiry</a>
 <p class="muted" style="margin-top:14px">Estimate only. Final price depends on confirmed measurements, exact unit build-up, supplier quotation, delivery, access, handling and disposal. No order or appointment is created here. ALDL Solutions must confirm the final written quotation before work or ordering begins.</p>
 </section>
 
@@ -102,7 +103,8 @@ $('unitMode').addEventListener('change',updateProductFields);
 updateSingleThickness();updateProductFields();
 function calculate(){
  const w=number('width'),h=number('height'),qty=number('quantity'),mode=$('unitMode').value;
- if(w<100||w>4000||h<100||h>4000||qty<1||qty>100){alert('Enter width and height between 100mm and 4000mm, and quantity between 1 and 100.');return}
+ if(w<100||h<100||qty<1||qty>100){alert('Enter width and height of at least 100mm, and quantity between 1 and 100.');return}
+ const oversized=w>4000||h>4000;
  const area=w*h/1000000,spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('spacerColour').value,build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
  let base=null,thickness=0,description='',glassRate=0;
  if(mode==='single'){thickness=Number($('singleThickness').value)||0;description='Single pane · '+$('singleType').selectedOptions[0].textContent;glassRate=$('singleType').value==='float'?(ALDL_CUSTOMER_ESTIMATE.singleFloatPerM2[thickness]||0):0;}
@@ -113,7 +115,7 @@ function calculate(){
  const spacerManual=mode==='sealed'&&(spacerSize!==16||spacerColour!=='silver');
  const delivery=mode==='sealed'&&$('delivery').checked?rates.delivery:0;
  const areaCharge=mode==='sealed'?Math.max(area,rates.minimum):area;
- const supply=mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery);
+ const supply=oversized?null:(mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery));
  const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim();
  const polishedEdges=[...document.querySelectorAll('.polished-edge:checked')].map(x=>x.value),bevelledEdges=[...document.querySelectorAll('.bevelled-edge:checked')].map(x=>x.value),holes=number('drilledHoles'),radii=number('cornerRadii'),cutouts=number('cutOuts'),shaped=$('shapedProfile').checked;
  if(holes<0||holes>100||radii<0||radii>4||cutouts<0||cutouts>20){alert('Check fabrication quantities.');return}
@@ -123,7 +125,8 @@ function calculate(){
  const work=$('work').value,fit=work==='supply'?0:rates.fit*qty,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0;
  const unitWeight=thickness>0?area*thickness*2.5:null,weight=unitWeight===null?null:unitWeight*qty,extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0,manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
  const shapedCharge=shaped&&supply!==null?Math.max(0,supply-delivery)*ALDL_CUSTOMER_ESTIMATE.shapedProfileSurchargePercent/100:0;
- const total=supply===null||disposal===null||fabrication.includes('Notches')?null:supply+fit+hack+disposal+manpower+fabricationCharge+shapedCharge;
+ const manualEnquiryRequired=oversized||cutouts>0||shaped||fabrication.includes('Notches');
+ const total=supply===null||disposal===null||manualEnquiryRequired?null:supply+fit+hack+disposal+manpower+fabricationCharge+shapedCharge;
  $('supplyPrice').textContent=supply===null?'Manual quotation required':money(supply);$('jobPrice').textContent=total===null?'Manual quotation required':money(total);
  const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'To be confirmed':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
  if(supply!==null)rows.push(['Supply estimate including delivery',money(supply)]);if(fit)rows.push(['Fitting labour (£50 × '+qty+' unit(s))',money(fit)]);if(polishedEdges.length)rows.push(['Polished edges',polishedEdges.join(', ')+' · '+polishedLength.toFixed(2)+'m · '+money(polishedLength*ALDL_CUSTOMER_ESTIMATE.polishedEdgePerM*qty)]);if(bevelledEdges.length)rows.push(['Bevelled edges',bevelledEdges.join(', ')+' · '+bevelledLength.toFixed(2)+'m · '+money(bevelledLength*ALDL_CUSTOMER_ESTIMATE.bevelledEdgePerM*qty)]);if(holes)rows.push(['Drilled holes',holes+' × '+money(ALDL_CUSTOMER_ESTIMATE.drilledHoleEach)+' × '+qty+' = '+money(holes*ALDL_CUSTOMER_ESTIMATE.drilledHoleEach*qty)]);if(radii)rows.push(['Radius corners',radii+' × '+money(ALDL_CUSTOMER_ESTIMATE.radiusCornerEach)+' × '+qty+' = '+money(radii*ALDL_CUSTOMER_ESTIMATE.radiusCornerEach*qty)]);if(cutouts)rows.push(['Cut-outs',cutouts+' × '+money(ALDL_CUSTOMER_ESTIMATE.cutOutEach)+' × '+qty+' = '+money(cutouts*ALDL_CUSTOMER_ESTIMATE.cutOutEach*qty)]);if(shaped)rows.push(['Shaped profile surcharge',money(shapedCharge)]);if(fabrication.length)rows.push(['Manual fabrication',fabrication.join(', ')+(fabricationDetails?' — '+fabricationDetails:'')+' · manual quote']);if(hack)rows.push(['Hack-out addition',money(hack)]);if(disposalSelected)rows.push(['Old glass disposal',disposal===null?'Separate assessment required':money(disposal)]);
@@ -140,7 +143,15 @@ function calculate(){
  if(disposalSelected&&disposal===null)warnings.push('Disposal for more than 1m² needs a separate assessment based on size, weight and disposal route.');
  if(area>2.5)warnings.push('Large glass area: dimensions, transport and handling need checking.');
  warnings.push('Indicative estimate only. ALDL must confirm measurements, exact specification and final price before ordering.');
- $('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');$('results').classList.remove('hidden');
+ $('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');
+ const enquiry=$('manualEnquiry');
+ if(manualEnquiryRequired){
+  const reason=oversized?'Oversized glass':(cutouts>0?'Bespoke cut-outs':(shaped?'Bespoke shaped profile':'Bespoke notches / complex cut-outs'));
+  const body='Hello ALDL Solutions,\n\nPlease quote for: '+reason+'\nProduct: '+(mode==='single'?'Single pane':'Double-glazed sealed unit')+'\nDimensions: '+w+' x '+h+' mm\nQuantity: '+qty+'\nGlass specification: '+description+'\nFabrication details: '+fabricationDetails+'\n\nPlease let me know what further details or drawings you need.';
+  enquiry.href='mailto:aldluksolutions@gmail.com?subject='+encodeURIComponent('ALDL calculator enquiry - '+reason)+'&body='+encodeURIComponent(body);
+  enquiry.classList.remove('hidden');
+ }else{enquiry.classList.add('hidden');enquiry.removeAttribute('href');}
+ $('results').classList.remove('hidden');
 }
 $('calculate').addEventListener('click',calculate);
 })();
