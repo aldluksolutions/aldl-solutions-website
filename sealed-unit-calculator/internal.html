@@ -169,7 +169,7 @@ const polishedLength=(polishedEdges.filter(x=>x==='top'||x==='bottom').length*w+
 const fabricationNet=(polishedLength*12+bevelledLength*28+holes*9+radii*7+cutouts*28)*qty;
 if(shaped&&glassNet!==null)glassNet*=1.5;
 if(glassNet!==null)glassNet+=fabricationNet;
-if(oversized||cutouts>0||shaped||fabrication.includes('Notches'))glassNet=null;
+if(oversized||cutouts>0||shaped)glassNet=null;
 const supplierCostNet=glassNet===null?null:glassNet*(1+vat)+delivery;
 const marked=supplierCostNet===null?null:supplierCostNet*(1+markup);
 const fit=work==='supply'?0:number('fitLabour')*qty,hack=work==='hack'?number('hackLabour'):0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?number('disposalCost'):null):0;
