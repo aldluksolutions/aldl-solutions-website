@@ -21,10 +21,10 @@ const ALDL_PRICING = Object.freeze({
   },
   deliveryIncVatPerOrder: 25,
   /* ALDL working assumptions below are editable and NOT locked prices. */
-  provisionalMarkupPercent: 35,
+  provisionalMarkupPercent: 25,
   provisionalStraightforwardFitLabour: 50,
   provisionalHackOutAddition: 150,
-  provisionalDisposalAllowance: 0,
+  provisionalDisposalAllowance: 15,
   handlingReviewPromptKg: 35,
   glassDensityKgPerM2PerMm: 2.5
 });
