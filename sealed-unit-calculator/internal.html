@@ -166,8 +166,8 @@ const delivery=mode==='sealed'&&$('delivery').value==='yes'?number('deliveryCost
 const polishedEdges=[...document.querySelectorAll('.polished-edge:checked')].map(x=>x.value),bevelledEdges=[...document.querySelectorAll('.bevelled-edge:checked')].map(x=>x.value),holes=number('drilledHoles'),radii=number('cornerRadii'),cutouts=number('cutOuts'),shaped=$('shapedProfile').checked;
 const polishedLength=(polishedEdges.filter(x=>x==='top'||x==='bottom').length*w+polishedEdges.filter(x=>x==='left'||x==='right').length*h)/1000,bevelledLength=(bevelledEdges.filter(x=>x==='top'||x==='bottom').length*w+bevelledEdges.filter(x=>x==='left'||x==='right').length*h)/1000;
 const fabricationNet=(polishedLength*12+bevelledLength*28+holes*9+radii*7+cutouts*28)*qty;
-if(glassNet!==null)glassNet+=fabricationNet;
 if(shaped&&glassNet!==null)glassNet*=1.5;
+if(glassNet!==null)glassNet+=fabricationNet;
 const supplierCostNet=glassNet===null?null:glassNet*(1+vat)+delivery;
 const marked=supplierCostNet===null?null:supplierCostNet*(1+markup);
 const fit=work==='supply'?0:number('fitLabour')*qty,hack=work==='hack'?number('hackLabour'):0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?number('disposalCost'):null):0;
