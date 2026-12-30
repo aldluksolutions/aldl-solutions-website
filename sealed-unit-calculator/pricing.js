@@ -25,6 +25,6 @@ const ALDL_PRICING = Object.freeze({
   provisionalStraightforwardFitLabour: 50,
   provisionalHackOutAddition: 150,
   provisionalDisposalAllowance: 15,
-  handlingReviewPromptKg: 35,
+  handlingReviewPromptKg: 30,
   glassDensityKgPerM2PerMm: 2.5
 });
