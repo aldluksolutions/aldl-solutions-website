@@ -163,19 +163,24 @@ if(mode==='single'){
  if(baseRate!==null)glassNet=Math.max(area,number('minimum'))*(baseRate+extras)*qty;
 }
 const delivery=mode==='sealed'&&$('delivery').value==='yes'?number('deliveryCost'):0;
+const polishedEdges=[...document.querySelectorAll('.polished-edge:checked')].map(x=>x.value),bevelledEdges=[...document.querySelectorAll('.bevelled-edge:checked')].map(x=>x.value),holes=number('drilledHoles'),radii=number('cornerRadii'),cutouts=number('cutOuts'),shaped=$('shapedProfile').checked;
+const polishedLength=(polishedEdges.filter(x=>x==='top'||x==='bottom').length*w+polishedEdges.filter(x=>x==='left'||x==='right').length*h)/1000,bevelledLength=(bevelledEdges.filter(x=>x==='top'||x==='bottom').length*w+bevelledEdges.filter(x=>x==='left'||x==='right').length*h)/1000;
+const fabricationNet=(polishedLength*12+bevelledLength*28+holes*9+radii*7+cutouts*28)*qty;
+if(glassNet!==null)glassNet+=fabricationNet;
+if(shaped&&glassNet!==null)glassNet*=1.5;
 const supplierCostNet=glassNet===null?null:glassNet*(1+vat)+delivery;
 const marked=supplierCostNet===null?null:supplierCostNet*(1+markup);
 const fit=work==='supply'?0:number('fitLabour')*qty,hack=work==='hack'?number('hackLabour'):0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?number('disposalCost'):null):0;
 const unitWeight=glassThickness>0?area*glassThickness*cfg.glassDensityKgPerM2PerMm:null,weight=unitWeight===null?null:unitWeight*qty,extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0,manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
-const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim(),fabricationSelected=fabrication.length>0;
-const total=marked===null||disposal===null||fabricationSelected?null:marked+fit+hack+disposal+manpower;
+const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim(),fabricationSelected=fabrication.length>0||polishedEdges.length>0||bevelledEdges.length>0||holes>0||radii>0||cutouts>0||shaped;
+const total=marked===null||disposal===null||fabrication.includes('Notches')?null:marked+fit+hack+disposal+manpower;
 const spacerManual=mode==='sealed'&&(spacerSize<4||spacerSize>50||spacerSize!==16||spacerColour!=='silver');
-const priced=marked!==null&&!spacerManual;
+const priced=marked!==null&&!spacerManual&&total!==null;
 $('supplyPrice').textContent=priced?money(marked):'Manual supplier quote required';
 $('jobPrice').textContent=priced?money(total):'Manual quote required';
 const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area per pane/unit',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'Confirm thickness':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
 if(supplierCostNet!==null){rows.push(['Supplier cost including VAT and delivery',money(supplierCostNet)]);rows.push(['Price after provisional markup',money(marked)]);}
-rows.push(['Fitting labour ('+qty+' unit(s))',money(fit)],['Hack-out addition',money(hack)],['Additional manpower',extraPeoplePerUnit+' additional person/people per unit × £100 × '+qty+' = '+money(manpower)],['Disposal allowance',disposal===null?'Manual assessment required':money(disposal)]);if(fabricationSelected)rows.push(['Fabrication',fabrication.join(', ')+(fabricationDetails?' — '+fabricationDetails:'')+' · manual quote']);
+rows.push(['Fitting labour ('+qty+' unit(s))',money(fit)],['Hack-out addition',money(hack)],['Additional manpower',extraPeoplePerUnit+' additional person/people per unit × £100 × '+qty+' = '+money(manpower)],['Disposal allowance',disposal===null?'Manual assessment required':money(disposal)]);if(fabricationSelected)rows.push(['Fabrication', 'Polished '+polishedLength.toFixed(2)+'m; bevelled '+bevelledLength.toFixed(2)+'m; '+holes+' holes; '+radii+' radius corners; '+cutouts+' cut-outs; shaped '+(shaped?'yes':'no')+(fabrication.length?' · '+fabrication.join(', '):'')+(fabricationDetails?' — '+fabricationDetails:'')]);
 $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
 const warnings=[];
 if(glassNet===null)warnings.push(mode==='single'?'No confirmed single-pane supplier rate is entered. Add the supplier rate per m² in the internal controls before pricing.':'Custom pane construction needs a supplier quotation; no price has been invented.');
