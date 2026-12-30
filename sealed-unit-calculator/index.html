@@ -123,7 +123,8 @@ function calculate(){
  const unitWeight=thickness>0?area*thickness*2.5:null;
  const extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0;
  const manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
- const shapedCharge=shaped&&supply!==null?supply*ALDL_CUSTOMER_ESTIMATE.shapedProfileSurchargePercent/100:0;\n const total=supply===null||disposal===null||fabrication.includes('Notches')?null:supply+fit+hack+disposal+manpower+fabricationCharge+shapedCharge;
+ const shapedCharge=shaped&&supply!==null?supply*ALDL_CUSTOMER_ESTIMATE.shapedProfileSurchargePercent/100:0;
+ const total=supply===null||disposal===null||fabrication.includes('Notches')?null:supply+fit+hack+disposal+manpower+fabricationCharge+shapedCharge;
  const weight=unitWeight===null?null:unitWeight*qty;
  $('supplyPrice').textContent=supply===null?'Manual quotation required':money(supply);$('jobPrice').textContent=total===null?'Manual quotation required':money(total);
  const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'To be confirmed':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
