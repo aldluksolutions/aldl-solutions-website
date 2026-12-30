@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" max="4000" value="900"></div>
 <div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" max="4000" value="1200"></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
-<div class="field"><label for="build">Glass construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">4mm clear / cavity / 6.4mm laminated</option><option value="lam68">4mm clear / cavity / 6.8mm laminated</option><option value="custom">Other / custom construction (manual price)</option></select></div>
+<div class="field"><label for="build">Glass construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Other / custom construction (manual price)</option></select></div>
 <div class="field"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
 <div class="field"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
 <div class="field"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
@@ -94,6 +94,22 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+const cfg=ALDL_PRICING;
+$('rateStandard').value=cfg.ratesExVatPerM2.standard44;
+$('rateLam64').value=cfg.ratesExVatPerM2.laminated64;
+$('rateLam68').value=cfg.ratesExVatPerM2.laminated68;
+$('vat').value=cfg.vatRatePercent;
+$('minimum').value=cfg.minimumChargeableAreaM2;
+$('warmRate').value=cfg.upgradesExVatPerM2.warmEdge;
+$('loweRate').value=cfg.upgradesExVatPerM2.lowE;
+$('obscureRate').value=cfg.upgradesExVatPerM2.obscureStippolyte;
+$('satinRate').value=cfg.upgradesExVatPerM2.satin;
+$('lowironRate').value=cfg.upgradesExVatPerM2.lowIron;
+$('deliveryCost').value=cfg.deliveryIncVatPerOrder;
+$('markup').value=cfg.provisionalMarkupPercent;
+$('fitLabour').value=cfg.provisionalStraightforwardFitLabour;
+$('hackLabour').value=cfg.provisionalHackOutAddition;
+$('disposalCost').value=cfg.provisionalDisposalAllowance;
 const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
 let mode='customer';
 function setMode(next){
@@ -115,7 +131,7 @@ const area=w*h/1000000,chargeArea=Math.max(area,number('minimum')),vat=number('v
 let baseRate=build==='standard'?number('rateStandard'):build==='lam64'?number('rateLam64'):build==='lam68'?number('rateLam68'):null;
 let optionRate=0;
 if(spacer==='warm')optionRate+=number('warmRate');
-if(lowe==='yes')optionRate+=number('loweRate');
+if(lowe==='yes'&&build!=='lam68')optionRate+=number('loweRate');
 if(surface==='obscure')optionRate+=number('obscureRate');
 if(surface==='satin')optionRate+=number('satinRate');
 if(surface==='lowiron')optionRate+=number('lowironRate');
@@ -129,8 +145,8 @@ const fit=work==='supply'?0:number('fitLabour');
 const hack=work==='hack'?number('hackLabour'):0;
 const disposal=$('disposal').checked?number('disposalCost'):0;
 const jobTotal=markedMaterials===null?null:markedMaterials+fit+hack+disposal;
-const paneMm=build==='standard'?8:build==='lam64'?10.4:build==='lam68'?10.8:null;
-const weight= paneMm===null?null:area*paneMm*2.5*qty;
+const paneMm=build==='standard'?8:build==='lam64'?12.8:build==='lam68'?10.8:null;
+const weight= paneMm===null?null:area*paneMm*cfg.glassDensityKgPerM2PerMm*qty;
 $('supplyPrice').textContent=supplierTotal===null?'Manual supplier quote':money(markedMaterials);
 $('jobPrice').textContent=jobTotal===null?'Manual quote required':money(jobTotal);
 let rows=[];
@@ -139,10 +155,14 @@ rows.push(['Chargeable area per unit',chargeArea.toFixed(3)+' m²']);
 rows.push(['Quantity',String(qty)]);
 rows.push(['Estimated finished glass weight',weight===null?'Manual confirmation':weight.toFixed(1)+' kg total']);
 if(supplierTotal!==null){
+if(mode==='internal'){
 rows.push(['Glass and options incl. supplier VAT',money(supplierUnitsInc)]);
 rows.push(['Delivery',money(delivery)]);
 rows.push(['Supplier cost total',money(supplierTotal)]);
 rows.push(['Provisional markup',money(supplierTotal*markup)]);
+}else{
+rows.push(['Estimated supply price including delivery',money(markedMaterials)]);
+}
 }
 rows.push(['Fitting labour',money(fit)]);
 rows.push(['Hack-out addition',money(hack)]);
@@ -152,6 +172,7 @@ let warnings=[];
 if(baseRate===null)warnings.push('No verified online rate is loaded for this custom construction. Obtain a supplier price before issuing any estimate.');
 if($('safety').checked)warnings.push('Safety-glazing requirement selected. Confirm the applicable safety-glass specification and location before ordering; this calculator does not determine Building Regulations compliance.');
 if($('special').checked)warnings.push('Specialist/toughened specification selected. No specialist surcharge is assumed. Obtain a confirmed supplier quotation.');
+if(build==='lam68'&&lowe==='yes')warnings.push('The published 6.8mm laminated rate already describes a soft-coat inner pane; no second Low-E uplift has been added. Confirm the exact make-up with the supplier.');
 if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Weight is an estimate based on glass thickness only; confirm actual unit weight, dimensions, access, lifting route, equipment and competent assistance. The 35kg trigger is an internal review prompt, not a safe lifting limit.');
 if(area>2.5)warnings.push('Large unit: supplier acceptance, maximum dimensions, transport and handling must be checked.');
 if($('disposal').checked&&disposal===0)warnings.push('Disposal is selected but its allowance is currently £0. Add a real cost before issuing a final quote.');
