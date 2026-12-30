@@ -6,7 +6,7 @@
 <style>
 :root{--navy:#10283f;--teal:#20a6a1;--red:#c94c52;--ink:#172b3a;--muted:#607181;--line:#dce4e9;--bg:#f3f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:22px 16px}header>div,main{max-width:850px;margin:auto}header strong{font-size:1.3rem;letter-spacing:.03em}header p{margin:3px 0 0;color:#d6e4ed}
+header{background:var(--red);color:#fff;padding:16px}header>div,main{max-width:850px;margin:auto}header .brand{display:flex;align-items:center;gap:14px}header .brand img{width:76px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}header strong{display:block;font-size:1.3rem;letter-spacing:.03em;color:var(--teal)}header p{margin:3px 0 0;color:#fff}
 main{padding:18px 13px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #10283f0a}
 h1{font-size:1.5rem;color:var(--navy);margin:0 0 5px}h2{font-size:1.08rem;color:var(--navy);margin:0 0 13px}.muted,.hint{color:var(--muted);font-size:.86rem}.muted{margin:0 0 12px}
 .tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;margin:0;background:#e4ebef;color:var(--navy)}.tabs button.active{background:var(--navy);color:#fff}
@@ -23,7 +23,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 </style>
 </head>
 <body>
-<header><div><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></header>
+<header><div class="brand"><img src="https://aldlsolutions.co.uk/9536AD1E-6F23-4CD4-966D-869764FBD7EC.png" alt="ALDL Solutions logo"><div><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></div></header>
 <main>
 <section class="panel">
 <h1>Get an instant sealed-unit estimate</h1>
@@ -54,8 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 <section class="panel">
 <h2>2. Work required</h2>
 <div class="field"><label for="work">Choose the work</label><select id="work"><option value="supply">Supply only</option><option value="fit">Supply and fit (straightforward bead removal/refit)</option><option value="hack">Supply, fit and hack-out old unit</option></select></div>
-<div class="check"><input type="checkbox" id="disposal"><label for="disposal">Old unit disposal required (manual allowance to be confirmed)</label></div>
-<div class="check"><input type="checkbox" id="help"><label for="help">Additional person / specialist lifting equipment may be required</label></div>
+<div class="check"><input type="checkbox" id="disposal"><label for="disposal">Old glass disposal required (£15 for jobs up to 1m²; larger jobs assessed separately)</label></div>
 <button type="button" class="primary" id="calculate">Calculate estimate</button>
 </section>
 <section class="panel hidden" id="results" aria-live="polite">
@@ -76,7 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 (function(){
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
-const rates={standard:ALDL_CUSTOMER_ESTIMATE.standard,lam64:ALDL_CUSTOMER_ESTIMATE.laminated64,lam68:ALDL_CUSTOMER_ESTIMATE.laminated68,warm:ALDL_CUSTOMER_ESTIMATE.warmEdge,lowe:ALDL_CUSTOMER_ESTIMATE.lowE,obscure:ALDL_CUSTOMER_ESTIMATE.obscure,satin:ALDL_CUSTOMER_ESTIMATE.satin,lowiron:ALDL_CUSTOMER_ESTIMATE.lowIron,delivery:ALDL_CUSTOMER_ESTIMATE.delivery,fit:ALDL_CUSTOMER_ESTIMATE.fitting,hack:ALDL_CUSTOMER_ESTIMATE.hackOut,minimum:ALDL_CUSTOMER_ESTIMATE.minimumAreaM2};
+const rates={standard:ALDL_CUSTOMER_ESTIMATE.standard,lam64:ALDL_CUSTOMER_ESTIMATE.laminated64,lam68:ALDL_CUSTOMER_ESTIMATE.laminated68,warm:ALDL_CUSTOMER_ESTIMATE.warmEdge,lowe:ALDL_CUSTOMER_ESTIMATE.lowE,obscure:ALDL_CUSTOMER_ESTIMATE.obscure,satin:ALDL_CUSTOMER_ESTIMATE.satin,lowiron:ALDL_CUSTOMER_ESTIMATE.lowIron,delivery:ALDL_CUSTOMER_ESTIMATE.delivery,fit:ALDL_CUSTOMER_ESTIMATE.fitting,hack:ALDL_CUSTOMER_ESTIMATE.hackOut,disposal:ALDL_CUSTOMER_ESTIMATE.disposal,minimum:ALDL_CUSTOMER_ESTIMATE.minimumAreaM2};
 function number(id){return Number($(id).value)||0}
 const singleOptions={
  float:[["4","4mm"],["5","5mm"],["6","6mm"],["8","8mm"],["10","10mm"],["12","12mm"]],
@@ -113,11 +112,11 @@ function calculate(){
  const delivery=mode==='sealed'&&$('delivery').value==='yes'?rates.delivery:0;
  const areaCharge=mode==='sealed'?Math.max(area,rates.minimum):area;
  const supply=mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery);
- const work=$('work').value,fit=work==='supply'?0:rates.fit,hack=work==='hack'?rates.hack:0,total=supply===null?null:supply+fit+hack;
+ const work=$('work').value,fit=work==='supply'?0:rates.fit,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0,total=supply===null||disposal===null?null:supply+fit+hack+disposal;
  const weight=thickness>0?area*thickness*2.5*qty:null;
  $('supplyPrice').textContent=supply===null?'Manual quotation required':money(supply);$('jobPrice').textContent=total===null?'Manual quotation required':money(total);
  const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'To be confirmed':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
- if(supply!==null)rows.push(['Supply estimate including delivery',money(supply)]);if(fit)rows.push(['Fitting estimate',money(fit)]);if(hack)rows.push(['Hack-out addition',money(hack)]);
+ if(supply!==null)rows.push(['Supply estimate including delivery',money(supply)]);if(fit)rows.push(['Fitting estimate',money(fit)]);if(hack)rows.push(['Hack-out addition',money(hack)]);if(disposalSelected)rows.push(['Old glass disposal',disposal===null?'Separate assessment required':money(disposal)]);
  $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
  const warnings=[];if(mode==='single'&&glassRate<=0)warnings.push('Single-pane glass is available to specify, but a verified price per m² has not yet been loaded. Manual quotation required.');
  if(mode==='single'&&$('singleType').value==='fire')warnings.push('Pyroguard/fire glass is specialist. Confirm the required E, EW or EI classification, exact product, pane size and approved compatible frame/glazing system with the supplier before quoting.');
@@ -127,7 +126,8 @@ function calculate(){
  if(spacerManual)warnings.push('Selected spacer size or colour needs supplier price confirmation.');
  if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before quoting.');
  if($('special').checked)warnings.push('Specialist specification requires supplier confirmation.');
- if($('help').checked||weight===null||weight>35)warnings.push('Handling review required. Confirm actual weight, access, lifting route and competent assistance.');
+ if(weight===null||weight>35)warnings.push('Handling review required. ALDL will assess actual weight, access, lifting route and whether competent assistance or lifting equipment is needed.');
+ if(disposalSelected&&disposal===null)warnings.push('Disposal for more than 1m² needs a separate assessment based on size, weight and disposal route.');
  if(area>2.5)warnings.push('Large glass area: dimensions, transport and handling need checking.');
  warnings.push('Indicative estimate only. ALDL must confirm measurements, exact specification and final price before ordering.');
  $('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');$('results').classList.remove('hidden');
