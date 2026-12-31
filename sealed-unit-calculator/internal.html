@@ -153,7 +153,7 @@ let baseRate=null,glassNet=null,glassThickness=0,description='';
 if(mode==='single'){
  const raw=$('singleThickness').value,type=$('singleType').value,t=Number(raw)||0,enteredRate=number('singlePaneRate'),rate=enteredRate>0?enteredRate:(type==='float'?(cfg.ratesExVatPerM2['singleFloat'+t+'mm']||0):0);
  glassThickness=t;description='Single pane · '+$('singleType').selectedOptions[0].textContent;
- if((type==='float'||type==='laminated')&&t>=2&&t<=30&&rate>0)glassNet=area*rate*qty;
+ if((type==='float'||type==='laminated')&&t>=2&&t<=30&&rate>0)glassNet=Math.max(area,number('minimum'))*rate*qty;
 }else{
  if(build==='standard'){baseRate=number('rateStandard');glassThickness=8;description='4/4 clear sealed unit';}
  if(build==='lam64'){baseRate=number('rateLam64');glassThickness=12.8;description='6.4 laminated / 6.4 laminated sealed unit';}
