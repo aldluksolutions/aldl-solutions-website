@@ -6,7 +6,7 @@
 <style>
 :root{--ink:#263238;--teal:#20a6a1;--red:#c94c52;--ink:#263238;--muted:#607181;--line:#dce4e9;--bg:#f3f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-header{background:var(--red);color:var(--teal);padding:16px}header>div,main{max-width:850px;margin:auto}header .brand{display:flex;align-items:center;gap:14px}header .brand img{width:76px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}header strong{display:block;font-size:1.3rem;letter-spacing:.03em;color:var(--teal)}header p{margin:3px 0 0;color:var(--teal);font-weight:750}
+header{background:var(--teal);color:#fff;padding:16px}header>div,main{max-width:850px;margin:auto}header .brand{display:flex;align-items:center;gap:14px}header .brand img{width:76px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}header strong{display:block;font-size:1.3rem;letter-spacing:.03em;color:#fff}header p{margin:3px 0 0;color:var(--red);font-weight:750}
 main{padding:18px 13px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #10283f0a}
 h1{font-size:1.5rem;color:var(--ink);margin:0 0 5px}h2{font-size:1.08rem;color:var(--ink);margin:0 0 13px}.muted,.hint{color:var(--muted);font-size:.86rem}.muted{margin:0 0 12px}
 .tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;margin:0;background:#e4ebef;color:var(--ink)}.tabs button.active{background:var(--teal);color:#fff}
@@ -151,7 +151,7 @@ const spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('s
 const build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
 let baseRate=null,glassNet=null,glassThickness=0,description='';
 if(mode==='single'){
- const raw=$('singleThickness').value,type=$('singleType').value,rate=number('singlePaneRate'),t=Number(raw)||0;
+ const raw=$('singleThickness').value,type=$('singleType').value,t=Number(raw)||0,enteredRate=number('singlePaneRate'),rate=enteredRate>0?enteredRate:(type==='float'?(cfg.ratesExVatPerM2['singleFloat'+t+'mm']||0):0);
  glassThickness=t;description='Single pane · '+$('singleType').selectedOptions[0].textContent;
  if((type==='float'||type==='laminated')&&t>=2&&t<=30&&rate>0)glassNet=area*rate*qty;
 }else{
@@ -173,7 +173,7 @@ if(oversized||cutouts>0||shaped)glassNet=null;
 const supplierCostNet=glassNet===null?null:glassNet*(1+vat)+delivery;
 const marked=supplierCostNet===null?null:supplierCostNet*(1+markup);
 const fit=work==='supply'?0:number('fitLabour')*qty,hack=work==='hack'?number('hackLabour'):0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?number('disposalCost'):null):0;
-const unitWeight=glassThickness>0?area*glassThickness*cfg.glassDensityKgPerM2PerMm:null,weight=unitWeight===null?null:unitWeight*qty,extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0,manpower=work==='supply'?0:extraPeoplePerUnit*100*qty;
+const unitWeight=glassThickness>0?area*glassThickness*cfg.glassDensityKgPerM2PerMm:null,weight=unitWeight===null?null:unitWeight*qty,extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0,manpower=work==='supply'||extraPeoplePerUnit===0?0:100*qty;
 const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim(),fabricationSelected=fabrication.length>0||polishedEdges.length>0||bevelledEdges.length>0||holes>0||radii>0||cutouts>0||shaped;
 const total=marked===null||disposal===null||oversized||cutouts>0||shaped||fabrication.includes('Notches')?null:marked+fit+hack+disposal+manpower;
 const spacerManual=mode==='sealed'&&(spacerSize<4||spacerSize>50||spacerSize!==16||spacerColour!=='silver');
@@ -182,7 +182,7 @@ $('supplyPrice').textContent=priced?money(marked):'Manual supplier quote require
 $('jobPrice').textContent=priced?money(total):'Manual quote required';
 const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area per pane/unit',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'Confirm thickness':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
 if(supplierCostNet!==null){rows.push(['Supplier cost including VAT and delivery',money(supplierCostNet)]);rows.push(['Price after provisional markup',money(marked)]);}
-rows.push(['Fitting labour ('+qty+' unit(s))',money(fit)],['Hack-out addition',money(hack)],['Additional manpower',extraPeoplePerUnit+' additional person/people per unit × £100 × '+qty+' = '+money(manpower)],['Disposal allowance',disposal===null?'Manual assessment required':money(disposal)]);if(fabricationSelected)rows.push(['Fabrication', 'Polished '+polishedLength.toFixed(2)+'m; bevelled '+bevelledLength.toFixed(2)+'m; '+holes+' holes; '+radii+' radius corners; '+cutouts+' cut-outs; shaped '+(shaped?'yes':'no')+(fabrication.length?' · '+fabrication.join(', '):'')+(fabricationDetails?' — '+fabricationDetails:'')]);
+rows.push(['Fitting labour ('+qty+' unit(s))',money(fit)],['Hack-out addition',money(hack)],['Additional manpower',extraPeoplePerUnit>0?'£100 per unit requiring additional manpower × '+qty+' = '+money(manpower):'Not required'],['Disposal allowance',disposal===null?'Manual assessment required':money(disposal)]);if(fabricationSelected)rows.push(['Fabrication', 'Polished '+polishedLength.toFixed(2)+'m; bevelled '+bevelledLength.toFixed(2)+'m; '+holes+' holes; '+radii+' radius corners; '+cutouts+' cut-outs; shaped '+(shaped?'yes':'no')+(fabrication.length?' · '+fabrication.join(', '):'')+(fabricationDetails?' — '+fabricationDetails:'')]);
 $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
 const warnings=[];
 if(oversized)warnings.push('Oversized glass exceeds the calculator pricing limit of 4000mm on at least one side. Manual quotation required.');
@@ -194,7 +194,7 @@ if(mode==='single'&&['toughened','toughened-lam'].includes($('singleType').value
 if(mode==='single'&&$('singleThickness').value==='other')warnings.push('Other laminate make-up requires a manual supplier quotation.');
 if($('safety').checked)warnings.push('Confirm safety-glazing requirements for the location before ordering.');
 if($('special').checked||$('singleType').value==='other')warnings.push('Specialist specification needs supplier confirmation.');
-if(weight===null||unitWeight>30)warnings.push('Handling review required. Estimated unit weight: '+(unitWeight===null?'unknown':unitWeight.toFixed(1)+'kg')+'. Add one person at £100 per unit above 30kg, then one more for each further 25kg. Actual weight, access, lifting route and safe handling must still be assessed.');
+if(weight===null||unitWeight>30)warnings.push('Handling review required. Estimated unit weight: '+(unitWeight===null?'unknown':unitWeight.toFixed(1)+'kg')+'. One flat £100 manpower charge per unit above 30kg (staffing requirement increases by one person for each further 25kg). Actual weight, access, lifting route and safe handling must still be assessed.');
 if(fabricationSelected)warnings.push('Fabrication selected: manually confirm dimensions, positions, supplier/manufacturer feasibility and price.');
 if(disposalSelected&&disposal===null)warnings.push('Disposal for more than 1m² requires a separate assessment. No £15 allowance has been added.');
 if(area>2.5)warnings.push('Large glass area: supplier acceptance, transport and handling must be checked.');
