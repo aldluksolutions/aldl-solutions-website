@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealed Unit Estimate | ALDL Solutions</title>
+<style>
+:root{--ink:#263238;--teal:#20a6a1;--red:#c94c52;--ink:#263238;--muted:#607181;--line:#dce4e9;--bg:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--teal);color:#fff;padding:16px}header>div,main{max-width:850px;margin:auto}header .brand{display:flex;align-items:center;gap:14px}header .brand img{width:76px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}header strong{display:block;font-size:1.3rem;letter-spacing:.03em;color:#fff}header p{margin:3px 0 0;color:var(--red)}
+main{padding:18px 13px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #10283f0a}
+h1{font-size:1.5rem;color:var(--ink);margin:0 0 5px}h2{font-size:1.08rem;color:var(--ink);margin:0 0 13px}.muted,.hint{color:var(--muted);font-size:.86rem}.muted{margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;margin:0;background:#e4ebef;color:var(--ink)}.tabs button.active{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid #c8d3db;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #20a6a155;border-color:var(--teal)}.full{grid-column:1/-1}
+.check{display:flex;gap:9px;align-items:flex-start;margin:10px 0}.check input{width:auto;margin-top:5px}.check label{font-weight:550;margin:0}
+button{border:0;border-radius:9px;background:var(--teal);color:#062b32;font-weight:750;font-size:1rem;padding:13px 15px;cursor:pointer}
+.primary{width:100%;margin-top:14px}.pricebox{background:#f0f7f7;border:1px solid #d4e9e8;border-radius:11px;padding:15px}.pricebox small{display:block;color:var(--muted)}.pricebox strong{display:block;font-size:1.7rem;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.breakdown{margin-top:12px;font-size:.9rem}.breakdown div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.warning{background:#fff6f5;border-left:4px solid var(--red);padding:10px 12px;margin-top:10px;border-radius:5px;font-size:.88rem}
+.hidden{display:none!important}.internal-note{background:#fff7e8;border:1px solid #f1d7a8;padding:11px;border-radius:8px;font-size:.86rem;margin-bottom:13px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
+@media(max-width:540px){.grid,.two{grid-template-columns:1fr}.full{grid-column:auto}.tabs button{font-size:.9rem;padding:11px 8px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="https://aldlsolutions.co.uk/9536AD1E-6F23-4CD4-966D-869764FBD7EC.png" alt="ALDL Solutions logo"><div><strong>ALDL SOLUTIONS</strong><p>No problems just solutions</p></div></div></header>
+<main>
+<section class="panel">
+<h1>Get an instant sealed-unit estimate</h1>
+<p class="muted">Enter the details below to see an indicative price straight away. ALDL will confirm the specification and final quotation before anything is ordered.</p>
+</section>
+<section class="panel">
+<h2>1. Glass details</h2>
+<div class="field"><label for="unitMode">Glass product</label><select id="unitMode"><option value="sealed">Double-glazed sealed unit</option><option value="single">Single pane glass cut to size</option></select></div>
+<p class="muted">Enter the glass dimensions in millimetres. For sealed units, use the sealed-unit dimensions rather than the frame opening. Treat unverified measurements as estimates; no glass will be ordered until ALDL confirms them.</p>
+<div class="grid">
+<div class="field"><label for="width">Width (mm)</label><input id="width" type="number" min="100" value="900"></div>
+<div class="field"><label for="height">Height (mm)</label><input id="height" type="number" min="100" value="1200"></div>
+<div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="100" value="1"></div>
+<div class="field sealed-only"><label for="build">Sealed-unit construction</label><select id="build"><option value="standard">4mm clear / cavity / 4mm clear</option><option value="lam64">6.4mm laminated / cavity / 6.4mm laminated</option><option value="lam68">6.8mm laminated outer / cavity / 4mm soft-coat inner</option><option value="custom">Custom two-pane specification</option></select></div>
+<div class="field sealed-only"><label for="outerType">Outer pane glass type (custom units)</label><select id="outerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field sealed-only"><label for="outerThickness">Outer pane thickness (mm)</label><input id="outerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
+<div class="field sealed-only"><label for="innerType">Inner pane glass type (custom units)</label><select id="innerType"><option value="float">Clear float</option><option value="toughened">Toughened</option><option value="laminated">Laminated</option><option value="lowiron">Low iron</option><option value="obscure">Obscure / patterned</option><option value="wired">Wired</option><option value="other">Other / specialist</option></select></div><div class="field sealed-only"><label for="innerThickness">Inner pane thickness (mm)</label><input id="innerThickness" type="number" min="2" max="30" step=".1" value="4"></div>
+<div class="field single-only"><label for="singleType">Single-pane glass type</label><select id="singleType"><option value="float">Float glass</option><option value="laminated">Laminated glass</option><option value="fire">Fire-rated glass</option><option value="toughened">Toughened glass (TXD)</option><option value="toughened-lam">Toughened laminated glass (TXD Lam)</option></select></div><div class="field single-only"><label for="singleThickness">Glass thickness / laminate make-up</label><select id="singleThickness"></select><p class="hint" id="singleThicknessHint">Choose the required glass thickness.</p></div>
+<div class="field sealed-only"><label for="spacer">Spacer type</label><select id="spacer"><option value="aluminium">Standard aluminium</option><option value="warm">Warm edge</option></select></div>
+<div class="field sealed-only"><label for="spacerSize">Spacer width (mm)</label><input id="spacerSize" type="number" min="4" max="50" step=".5" value="16"></div>
+<div class="field sealed-only"><label for="spacerColour">Spacer colour</label><select id="spacerColour"><option value="silver" selected>Silver</option><option value="black">Black</option><option value="white">White</option><option value="grey">Grey</option><option value="bronze">Bronze</option><option value="other">Other / confirm</option></select></div>
+<div class="field sealed-only"><label for="surface">Glass finish</label><select id="surface"><option value="clear">Clear</option><option value="obscure">Obscure Stippolyte</option><option value="satin">Satin</option><option value="lowiron">Low iron / extra clear</option></select></div>
+<div class="field sealed-only"><label for="lowe">Low-E coating</label><select id="lowe"><option value="no">No</option><option value="yes">Yes</option></select></div>
+<div class="field sealed-only"><label for="delivery">Delivery</label><select id="delivery"><option value="yes">Supplier delivery</option><option value="no">Collection / delivery not charged</option></select></div>
+</div>
+<div class="check"><input type="checkbox" id="safety"><label for="safety">Safety glazing may be required (door, adjacent to door, low-level or other critical location)</label></div>
+<div class="check"><input type="checkbox" id="special"><label for="special">Toughened, gas, lead, Georgian bars, unusual shape or other specialist specification</label></div>
+<div class="field full" style="margin-top:12px"><label>Fabrication / shaping</label><p class="hint">Select individual edges; charges use entered width or height. Available for single pane and sealed units subject to manufacturer feasibility.</p><div class="grid"><div class="field"><label>Top edge</label><div class="check"><input type="checkbox" class="polished-edge" value="top"><label>Polished — width</label></div><div class="check"><input type="checkbox" class="bevelled-edge" value="top"><label>Bevelled — width</label></div></div><div class="field"><label>Bottom edge</label><div class="check"><input type="checkbox" class="polished-edge" value="bottom"><label>Polished — width</label></div><div class="check"><input type="checkbox" class="bevelled-edge" value="bottom"><label>Bevelled — width</label></div></div><div class="field"><label>Left edge</label><div class="check"><input type="checkbox" class="polished-edge" value="left"><label>Polished — height</label></div><div class="check"><input type="checkbox" class="bevelled-edge" value="left"><label>Bevelled — height</label></div></div><div class="field"><label>Right edge</label><div class="check"><input type="checkbox" class="polished-edge" value="right"><label>Polished — height</label></div><div class="check"><input type="checkbox" class="bevelled-edge" value="right"><label>Bevelled — height</label></div></div><div class="field"><label for="drilledHoles">Drilled holes (number)</label><input id="drilledHoles" type="number" min="0" max="100" value="0"></div><div class="field"><label for="cornerRadii">Radius corners (number)</label><input id="cornerRadii" type="number" min="0" max="4" value="0"></div><div class="field"><label for="cutOuts">Cut-outs (number)</label><input id="cutOuts" type="number" min="0" max="20" value="0"></div><div class="field"><div class="check"><input type="checkbox" id="shapedProfile"><label for="shapedProfile">Shaped profile (+50% glass surcharge)</label></div></div></div><div class="check"><input type="checkbox" class="fabrication-option" value="Notches"><label>Notches / complex cut-outs — manual quote</label></div><label for="fabricationDetails">Dimensions, positions and fabrication details</label><input id="fabricationDetails" type="text" placeholder="Hole diameters/centres, cut-out sizes, radii and drawing details"><p class="hint">Customer rates incl. 30% allowance and VAT: polished £18.72/m, bevelled £43.68/m, drilled £14.04 each, radius corner £10.92 each, cut-out £43.68 each. Shaped profiles add 50% to glass charge. Specialist work requires supplier confirmation; provide a drawing/photo.</p></div></section>
+<section class="panel">
+<h2>2. Work required</h2>
+<div class="field"><label for="work">Choose the work</label><select id="work"><option value="supply">Supply only</option><option value="fit">Supply and fit (straightforward bead removal/refit)</option><option value="hack">Supply, fit and hack-out old unit</option></select></div>
+<div class="check"><input type="checkbox" id="disposal"><label for="disposal">Old glass disposal required (£15 for jobs up to 1m²; larger jobs assessed separately)</label></div>
+<button type="button" class="primary" id="calculate">Calculate estimate</button>
+</section>
+<section class="panel hidden" id="results" aria-live="polite">
+<h2 id="resultHeading">Indicative estimate</h2>
+<div class="two">
+<div class="pricebox"><small>Supply only</small><strong id="supplyPrice">—</strong></div>
+<div class="pricebox"><small>Selected job estimate</small><strong id="jobPrice">—</strong></div>
+</div>
+<div class="breakdown" id="breakdown"></div>
+<div id="warnings"></div>
+<a id="manualEnquiry" class="primary hidden" style="display:block;text-align:center;text-decoration:none" href="#">Email ALDL about this enquiry</a>
+<p class="muted" style="margin-top:14px">Estimate only. Final price depends on confirmed measurements, exact unit build-up, supplier quotation, delivery, access, handling and disposal. No order or appointment is created here. ALDL Solutions must confirm the final written quotation before work or ordering begins.</p>
+</section>
+
+</main>
+<footer>ALDL Solutions · Development calculator · Estimates subject to confirmation</footer>
+<script src="customer-pricing.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
+const rates={standard:ALDL_CUSTOMER_ESTIMATE.standard,lam64:ALDL_CUSTOMER_ESTIMATE.laminated64,lam68:ALDL_CUSTOMER_ESTIMATE.laminated68,warm:ALDL_CUSTOMER_ESTIMATE.warmEdge,lowe:ALDL_CUSTOMER_ESTIMATE.lowE,obscure:ALDL_CUSTOMER_ESTIMATE.obscure,satin:ALDL_CUSTOMER_ESTIMATE.satin,lowiron:ALDL_CUSTOMER_ESTIMATE.lowIron,delivery:ALDL_CUSTOMER_ESTIMATE.delivery,fit:ALDL_CUSTOMER_ESTIMATE.fitting,hack:ALDL_CUSTOMER_ESTIMATE.hackOut,disposal:ALDL_CUSTOMER_ESTIMATE.disposal,minimum:ALDL_CUSTOMER_ESTIMATE.minimumAreaM2};
+function number(id){return Number($(id).value)||0}
+const singleOptions={
+ float:[["4","4mm"],["5","5mm"],["6","6mm"],["8","8mm"],["10","10mm"],["12","12mm"]],
+ laminated:[["4.4","4.4mm (2 × 2mm + interlayer)"],["6.4","6.4mm"],["6.8","6.8mm"],["7.2","7.2mm"],["8.8","8.8mm"],["10.8","10.8mm"],["11.5","11.5mm"],["13.5","13.5mm"],["other","Other laminate make-up"]],
+ fire:[["7.2","Pyroguard Rapide EW30 — 7.2mm"],["11.4","Pyroguard Rapide EW60 — 11.4mm"],["6","Pyroguard Firesafe — 6mm"],["8","Pyroguard Firesafe — 8mm"],["10","Pyroguard Firesafe — 10mm"],["12","Pyroguard Firesafe — 12mm"],["19","Pyroguard Firesafe — 19mm"],["15","Pyroguard Rapide Plus — 15mm"],["19","Pyroguard Rapide Plus — 19mm"],["23","Pyroguard Rapide Plus — 23mm"],["27","Pyroguard Rapide Plus — 27mm"]],
+ toughened:[["4","4mm TXD"],["5","5mm TXD"],["6","6mm TXD"],["8","8mm TXD"],["10","10mm TXD"],["12","12mm TXD"],["15","15mm TXD"],["19","19mm TXD"]],
+ "toughened-lam":[["6.4","6.4mm TXD Lam"],["6.8","6.8mm TXD Lam"],["8.8","8.8mm TXD Lam"],["10.8","10.8mm TXD Lam"],["11.5","11.5mm TXD Lam"],["13.5","13.5mm TXD Lam"],["other","Other TXD Lam make-up"]]
+};
+function updateSingleThickness(){
+ const type=$('singleType').value,select=$('singleThickness'),previous=select.value;
+ select.innerHTML=singleOptions[type].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+ if(singleOptions[type].some(o=>o[0]===previous))select.value=previous;
+ $('singleThicknessHint').textContent=type==='toughened'?'TXD is made to measure; supplier specification and availability must be confirmed.':type==='toughened-lam'?'TXD Lam is made to measure; confirm the exact laminate build-up with the supplier.':type==='fire'?'Fire-rated Pyroguard requires confirmation of the exact product, fire classification, dimensions and approved glazing system.':type==='laminated'?'Select the laminate make-up; “Other” requires a manual supplier quotation.':'Select the required float-glass thickness.';
+}
+function updateProductFields(){
+ const single=$('unitMode').value==='single';
+ document.querySelectorAll('.sealed-only').forEach(el=>el.classList.toggle('hidden',single));
+ document.querySelectorAll('.single-only').forEach(el=>el.classList.toggle('hidden',!single));
+}
+$('singleType').addEventListener('change',updateSingleThickness);
+document.querySelectorAll('.polished-edge').forEach(el=>el.addEventListener('change',()=>{if(el.checked){const other=document.querySelector('.bevelled-edge[value="'+el.value+'"]');if(other)other.checked=false;}}));
+document.querySelectorAll('.bevelled-edge').forEach(el=>el.addEventListener('change',()=>{if(el.checked){const other=document.querySelector('.polished-edge[value="'+el.value+'"]');if(other)other.checked=false;}}));
+$('unitMode').addEventListener('change',updateProductFields);
+updateSingleThickness();updateProductFields();
+function calculate(){
+ const w=number('width'),h=number('height'),qty=number('quantity'),mode=$('unitMode').value;
+ if(w<100||h<100||qty<1||qty>100){alert('Enter width and height of at least 100mm, and quantity between 1 and 100.');return}
+ const oversized=w>4000||h>4000;
+ const area=w*h/1000000,spacer=$('spacer').value,spacerSize=number('spacerSize'),spacerColour=$('spacerColour').value,build=$('build').value,surface=$('surface').value,lowe=$('lowe').value;
+ let base=null,thickness=0,description='',glassRate=0;
+ if(mode==='single'){thickness=Number($('singleThickness').value)||0;description='Single pane · '+$('singleType').selectedOptions[0].textContent;glassRate=$('singleType').value==='float'?(ALDL_CUSTOMER_ESTIMATE.singleFloatPerM2[thickness]||0):0;}
+ else if(build==='standard'){base=rates.standard;thickness=8;description='4/4 clear sealed unit';}
+ else if(build==='lam64'){base=rates.lam64;thickness=12.8;description='6.4 laminated / 6.4 laminated sealed unit';}
+ else if(build==='lam68'){base=rates.lam68;thickness=10.8;description='6.8 laminated / 4mm soft-coat sealed unit';}
+ else if(build==='custom'){thickness=number('outerThickness')+number('innerThickness');description='Custom two-pane specification';}
+ const extras=(mode==='sealed'?((spacer==='warm'?rates.warm:0)+(lowe==='yes'&&build!=='lam68'?rates.lowe:0)+(surface==='obscure'?rates.obscure:surface==='satin'?rates.satin:surface==='lowiron'?rates.lowiron:0)):0);
+ const spacerManual=mode==='sealed'&&(spacerSize!==16||spacerColour!=='silver');
+ const delivery=mode==='sealed'&&$('delivery').value==='yes'?rates.delivery:0;
+ const areaCharge=mode==='sealed'?Math.max(area,rates.minimum):area;
+ const supply=oversized?null:(mode==='single'?(glassRate>0?areaCharge*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery));
+ const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim();
+ const polishedEdges=[...document.querySelectorAll('.polished-edge:checked')].map(x=>x.value),bevelledEdges=[...document.querySelectorAll('.bevelled-edge:checked')].map(x=>x.value),holes=number('drilledHoles'),radii=number('cornerRadii'),cutouts=number('cutOuts'),shaped=$('shapedProfile').checked;
+ if(holes<0||holes>100||radii<0||radii>4||cutouts<0||cutouts>20){alert('Check fabrication quantities.');return}
+ const polishedLength=(polishedEdges.filter(x=>x==='top'||x==='bottom').length*w+polishedEdges.filter(x=>x==='left'||x==='right').length*h)/1000,bevelledLength=(bevelledEdges.filter(x=>x==='top'||x==='bottom').length*w+bevelledEdges.filter(x=>x==='left'||x==='right').length*h)/1000;
+ const fabricationCharge=(polishedLength*ALDL_CUSTOMER_ESTIMATE.polishedEdgePerM+bevelledLength*ALDL_CUSTOMER_ESTIMATE.bevelledEdgePerM+holes*ALDL_CUSTOMER_ESTIMATE.drilledHoleEach+radii*ALDL_CUSTOMER_ESTIMATE.radiusCornerEach+cutouts*ALDL_CUSTOMER_ESTIMATE.cutOutEach)*qty;
+ const fabricationSelected=fabrication.length>0||polishedEdges.length>0||bevelledEdges.length>0||holes>0||radii>0||cutouts>0||shaped;
+ const work=$('work').value,fit=work==='supply'?0:rates.fit*qty,hack=work==='hack'?rates.hack:0,disposalSelected=$('disposal').checked,disposalArea=area*qty,disposal=disposalSelected?(disposalArea<=1?rates.disposal:null):0;
+ const unitWeight=thickness>0?area*thickness*2.5:null;
+ const extraPeoplePerUnit=unitWeight!==null&&unitWeight>30?Math.ceil((unitWeight-30)/25):0;
+ const manpower=work==='supply'||extraPeoplePerUnit===0?0:100*qty;
+ const shapedCharge=shaped&&supply!==null?Math.max(0,supply-delivery)*ALDL_CUSTOMER_ESTIMATE.shapedProfileSurchargePercent/100:0;
+ const manualEnquiryRequired=oversized||cutouts>0||shaped||fabrication.includes('Notches')||$('special').checked||$('safety').checked||(mode==='sealed'&&fabricationSelected);
+ const total=supply===null||disposal===null||manualEnquiryRequired?null:supply+fit+hack+disposal+manpower+fabricationCharge+shapedCharge;
+ const weight=unitWeight===null?null:unitWeight*qty;
+ $('supplyPrice').textContent=supply===null?'Manual quotation required':money(supply);$('jobPrice').textContent=total===null?'Manual quotation required':money(total);
+ const rows=[['Product',mode==='single'?'Single pane cut to size':'Double-glazed sealed unit'],['Glass specification',description],['Dimensions',w+' × '+h+' mm'],['Area',area.toFixed(3)+' m²'],['Quantity',String(qty)],['Estimated glass weight',weight===null?'To be confirmed':weight.toFixed(1)+' kg'],['Spacer',mode==='single'?'Not applicable':(spacer==='warm'?'Warm edge':'Aluminium')],['Spacer width',mode==='single'?'Not applicable':spacerSize+'mm'],['Spacer colour',mode==='single'?'Not applicable':spacerColour]];
+ if(supply!==null)rows.push(['Supply estimate including delivery',money(supply)]);if(fit)rows.push(['Fitting labour (£50 × '+qty+' unit(s))',money(fit)]);if(polishedEdges.length)rows.push(['Polished edges',polishedEdges.join(', ')+' · '+polishedLength.toFixed(2)+'m · '+money(polishedLength*ALDL_CUSTOMER_ESTIMATE.polishedEdgePerM*qty)]);if(bevelledEdges.length)rows.push(['Bevelled edges',bevelledEdges.join(', ')+' · '+bevelledLength.toFixed(2)+'m · '+money(bevelledLength*ALDL_CUSTOMER_ESTIMATE.bevelledEdgePerM*qty)]);if(holes)rows.push(['Drilled holes',holes+' × '+money(ALDL_CUSTOMER_ESTIMATE.drilledHoleEach)+' × '+qty+' = '+money(holes*ALDL_CUSTOMER_ESTIMATE.drilledHoleEach*qty)]);if(radii)rows.push(['Radius corners',radii+' × '+money(ALDL_CUSTOMER_ESTIMATE.radiusCornerEach)+' × '+qty+' = '+money(radii*ALDL_CUSTOMER_ESTIMATE.radiusCornerEach*qty)]);if(cutouts)rows.push(['Cut-outs',cutouts+' × '+money(ALDL_CUSTOMER_ESTIMATE.cutOutEach)+' × '+qty+' = '+money(cutouts*ALDL_CUSTOMER_ESTIMATE.cutOutEach*qty)]);if(shaped)rows.push(['Shaped profile surcharge',money(shapedCharge)]);if(fabrication.length)rows.push(['Manual fabrication',fabrication.join(', ')+(fabricationDetails?' — '+fabricationDetails:'')+' · manual quote']);if(hack)rows.push(['Hack-out addition',money(hack)]);if(work!=='supply'&&extraPeoplePerUnit>0){rows.push(['Additional manpower','£100 per unit requiring additional manpower × '+qty+' unit(s)']);rows.push(['Manpower charge',money(manpower)]);}if(disposalSelected)rows.push(['Old glass disposal',disposal===null?'Separate assessment required':money(disposal)]);
+ $('breakdown').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+ const warnings=[];if(oversized)warnings.push('One or both dimensions exceed 4000mm. This item needs an individual ALDL quotation.');if(fabricationSelected)warnings.push('Confirm supplier/manufacturer feasibility, dimensions and price before ordering. Sealed-unit fabrication and bespoke shaping are routed for manual quotation. Include a dimensioned drawing or photo with the enquiry.');if(mode==='single'&&glassRate<=0)warnings.push('Single-pane glass is available to specify, but a verified price per m² has not yet been loaded. Manual quotation required.');
+ if(mode==='single'&&$('singleType').value==='fire')warnings.push('Pyroguard/fire glass is specialist. Confirm the required E, EW or EI classification, exact product, pane size and approved compatible frame/glazing system with the supplier before quoting.');
+ if(mode==='single'&&['toughened','toughened-lam'].includes($('singleType').value))warnings.push('This is made-to-measure glass. Confirm the exact specification, certification where applicable, supplier availability and price before quoting.');
+ if(mode==='single'&&$('singleThickness').value==='other')warnings.push('Other laminate make-up requires a manual supplier quotation.');
+ if(mode==='sealed'&&build==='custom')warnings.push('Custom two-pane glass specification requires a supplier quotation.');
+ if(spacerManual)warnings.push('Selected spacer size or colour needs supplier price confirmation.');
+ if($('safety').checked)warnings.push('Safety-glazing selection requires supplier/specification confirmation; this enquiry is routed for manual quotation.');
+ if($('special').checked)warnings.push('Specialist specification selected: automatic pricing is disabled and a supplier-confirmed quotation is required.');
+ if(weight===null||unitWeight>30)warnings.push('Handling review required. Estimated weight is '+(unitWeight===null?'unavailable':unitWeight.toFixed(1)+' kg per unit')+'. The calculator adds one flat £100 charge per unit above 30kg; staffing increases by one person for every further 25kg. ALDL must still assess actual weight, access, lifting route and safe handling before confirming the quote.');
+ if(disposalSelected&&disposal===null)warnings.push('Disposal for more than 1m² needs a separate assessment based on size, weight and disposal route.');
+ if(area>2.5)warnings.push('Large glass area: dimensions, transport and handling need checking.');
+ warnings.push('Indicative estimate only. ALDL must confirm measurements, exact specification and final price before ordering.');
+ $('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');
+ const enquiry=$('manualEnquiry');
+ if(manualEnquiryRequired){
+  const reason=oversized?'Oversized glass':($('special').checked?'Specialist glass specification':($('safety').checked?'Safety-glazing confirmation':(mode==='sealed'&&fabricationSelected?'Sealed-unit fabrication':(cutouts>0?'Bespoke cut-outs':(shaped?'Bespoke shaped profile':'Bespoke notches / complex cut-outs')))));
+  const body='Hello ALDL Solutions,\n\nPlease quote for: '+reason+'\nProduct: '+(mode==='single'?'Single pane':'Double-glazed sealed unit')+'\nDimensions: '+w+' x '+h+' mm\nQuantity: '+qty+'\nGlass specification: '+description+'\nFabrication details: '+fabricationDetails+'\n\nPlease let me know what further details or drawings you need.';
+  enquiry.href='mailto:aldluksolutions@gmail.com?subject='+encodeURIComponent('ALDL calculator enquiry - '+reason)+'&body='+encodeURIComponent(body);
+  enquiry.classList.remove('hidden');
+ }else{enquiry.classList.add('hidden');enquiry.removeAttribute('href');}
+ $('results').classList.remove('hidden');
+}
+$('calculate').addEventListener('click',calculate);
+})();
+</script>
+</body></html>
