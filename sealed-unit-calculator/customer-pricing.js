@@ -1,2 +1,2 @@
-/* Customer-facing rates. Fabrication includes 25% allowance and VAT; specialist work remains subject to supplier confirmation. */
+/* Customer-facing rates. Fabrication includes 30% allowance and VAT; specialist work remains subject to supplier confirmation. */
 const ALDL_CUSTOMER_ESTIMATE = Object.freeze({ standard:70.902, laminated64:210.4596, laminated68:199.1652, warmEdge:9.4848, lowE:11.0604, obscure:35.8332, satin:35.8332, lowIron:25.8024, delivery:32.5, fitting:50, hackOut:150, disposal:15, minimumAreaM2:0.30, singlePanePerM2:0, singleFloatPerM2:{4:74.1,6:46.8,8:54.6}, polishedEdgePerM:18.72, bevelledEdgePerM:43.68, drilledHoleEach:14.04, radiusCornerEach:10.92, cutOutEach:43.68, shapedProfileSurchargePercent:50 });
