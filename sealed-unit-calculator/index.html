@@ -65,7 +65,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
 </div>
 <div class="breakdown" id="breakdown"></div>
 <div id="warnings"></div>
-<a id="manualEnquiry" class="primary hidden" style="display:block;text-align:center;text-decoration:none" href="#">Email ALDL about this enquiry</a>
+<a id="manualEnquiry" class="primary hidden" style="display:block;text-align:center;text-decoration:none" href="#">Send estimate &amp; details to ALDL</a>
 <p class="muted" style="margin-top:14px">Estimate only. Final price depends on confirmed measurements, exact unit build-up, supplier quotation, delivery, access, handling and disposal. No order or appointment is created here. ALDL Solutions must confirm the final written quotation before work or ordering begins.</p>
 </section>
 
@@ -149,12 +149,11 @@ function calculate(){
  warnings.push('Indicative estimate only. ALDL must confirm measurements, exact specification and final price before ordering.');
  $('warnings').innerHTML=warnings.map(x=>'<div class="warning">'+x+'</div>').join('');
  const enquiry=$('manualEnquiry');
- if(manualEnquiryRequired){
-  const reason=oversized?'Oversized glass':($('special').checked?'Specialist glass specification':($('safety').checked?'Safety-glazing confirmation':(mode==='sealed'&&fabricationSelected?'Sealed-unit fabrication':(cutouts>0?'Bespoke cut-outs':(shaped?'Bespoke shaped profile':'Bespoke notches / complex cut-outs')))));
-  const body='Hello ALDL Solutions,\n\nPlease quote for: '+reason+'\nProduct: '+(mode==='single'?'Single pane':'Double-glazed sealed unit')+'\nDimensions: '+w+' x '+h+' mm\nQuantity: '+qty+'\nGlass specification: '+description+'\nFabrication details: '+fabricationDetails+'\n\nPlease let me know what further details or drawings you need.';
-  enquiry.href='mailto:aldluksolutions@gmail.com?subject='+encodeURIComponent('ALDL calculator enquiry - '+reason)+'&body='+encodeURIComponent(body);
-  enquiry.classList.remove('hidden');
- }else{enquiry.classList.add('hidden');enquiry.removeAttribute('href');}
+ const reason=oversized?'Oversized glass':($('special').checked?'Specialist glass specification':($('safety').checked?'Safety-glazing confirmation':(mode==='sealed'&&fabricationSelected?'Sealed-unit fabrication':(cutouts>0?'Bespoke cut-outs':(shaped?'Bespoke shaped profile':'Calculator estimate')))));
+ const summary=[...rows.map(r=>r[0]+': '+r[1]),'Work required: '+(work==='supply'?'Supply only':work==='fit'?'Supply and fit':'Supply, fit and hack-out'),'Safety glazing selected: '+($('safety').checked?'Yes':'No'),'Specialist specification selected: '+($('special').checked?'Yes':'No'),'Fabrication options: '+(fabrication.length?fabrication.join(', '):'None'),'Fabrication details: '+(fabricationDetails||'Not supplied')].join('\n');
+ const handoff='Calculator enquiry — '+reason+'\n\n'+summary+'\n\nPlease review the details and confirm the specification and final quotation before anything is ordered.';
+ enquiry.href='/?calculator-details='+encodeURIComponent(handoff)+'#quote';
+ enquiry.classList.remove('hidden');
  $('results').classList.remove('hidden');
 }
 $('calculate').addEventListener('click',calculate);
