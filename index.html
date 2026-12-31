@@ -155,6 +155,21 @@
     }
     photosInput.addEventListener('change',()=>validateUploads(photosInput));
     drawingInput.addEventListener('change',()=>validateUploads(drawingInput));
+    const quoteForm=document.querySelector('form[name="quote-enquiry"]');
+    quoteForm.addEventListener('submit',event=>{
+      if(photosInput.files.length>3){
+        event.preventDefault();
+        alert('Please choose no more than 3 photos.');
+        photosInput.focus();
+        return;
+      }
+      const total=[...photosInput.files,...drawingInput.files].reduce((sum,file)=>sum+file.size,0);
+      if(total>7*1024*1024){
+        event.preventDefault();
+        alert('Please keep all photos and drawings together below 7MB so the enquiry can be submitted.');
+        (drawingInput.files.length?drawingInput:photosInput).focus();
+      }
+    });
     const calculatorDetails=document.getElementById('calculator-details');
     const params=new URLSearchParams(window.location.search);
     const handoff=params.get('calculator-details');
