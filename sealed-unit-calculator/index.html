@@ -116,7 +116,7 @@ function calculate(){
  const spacerManual=mode==='sealed'&&(spacerSize!==16||spacerColour!=='silver');
  const delivery=mode==='sealed'&&$('delivery').value==='yes'?rates.delivery:0;
  const areaCharge=mode==='sealed'?Math.max(area,rates.minimum):area;
- const supply=oversized?null:(mode==='single'?(glassRate>0?area*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery));
+ const supply=oversized?null:(mode==='single'?(glassRate>0?areaCharge*glassRate*qty+delivery:null):(base===null||spacerManual?null:areaCharge*(base+extras)*qty+delivery));
  const fabrication=[...document.querySelectorAll('.fabrication-option:checked')].map(x=>x.value),fabricationDetails=$('fabricationDetails').value.trim();
  const polishedEdges=[...document.querySelectorAll('.polished-edge:checked')].map(x=>x.value),bevelledEdges=[...document.querySelectorAll('.bevelled-edge:checked')].map(x=>x.value),holes=number('drilledHoles'),radii=number('cornerRadii'),cutouts=number('cutOuts'),shaped=$('shapedProfile').checked;
  if(holes<0||holes>100||radii<0||radii>4||cutouts<0||cutouts>20){alert('Check fabrication quantities.');return}
