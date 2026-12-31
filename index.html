@@ -85,6 +85,7 @@
       <div class="form-card"><h3>Request a quote</h3><p>We’ll use these details to respond to your enquiry.</p>
         <form name="quote-enquiry" method="POST" action="/success.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
           <input type="hidden" name="form-name" value="quote-enquiry">
+          <input type="hidden" id="calculator-details" name="calculator-details" value="">
           <p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
           <div class="form-grid">
             <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
@@ -118,6 +119,7 @@
               </div>
             </div>
             <div class="field full"><label for="photos">Add photos (up to 3)</label><input class="filebox" id="photos" name="photos" type="file" accept="image/*" multiple><span class="hint">Photos are optional but can help us assess smaller repairs. Maximum 3 image files.</span></div>
+            <div class="field full"><label for="drawing">Add a drawing or specification (optional)</label><input class="filebox" id="drawing" name="drawing" type="file" accept=".pdf,.png,.jpg,.jpeg,image/png,image/jpeg,application/pdf"><span class="hint">Attach one dimensioned drawing or specification as a PDF, JPG or PNG. Keep all photos and drawings together below 7MB.</span></div>
             <div class="field full"><label for="timing">When is the work needed?</label><select id="timing" name="timing"><option value="">Please select</option><option>As soon as possible</option><option>Within a few days</option><option>Within 1–2 weeks</option><option>Flexible / planning ahead</option></select></div>
             <div class="field full"><label class="consent"><input type="checkbox" name="privacy-consent" value="Agreed" required><span>I agree that ALDL Solutions may use the details I provide to respond to this enquiry. Please see the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label></div>
           </div>
@@ -145,7 +147,29 @@
     toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰'});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
     document.getElementById('year').textContent=new Date().getFullYear();
-    document.getElementById('photos').addEventListener('change',e=>{if(e.target.files.length>3){alert('Please choose no more than 3 photos.');e.target.value='';}});
+    const photosInput=document.getElementById('photos'),drawingInput=document.getElementById('drawing');
+    function validateUploads(changed){
+      if(photosInput.files.length>3){alert('Please choose no more than 3 photos.');photosInput.value='';return;}
+      const total=[...photosInput.files,...drawingInput.files].reduce((sum,file)=>sum+file.size,0);
+      if(total>7*1024*1024){alert('Please keep all photos and drawings together below 7MB so the enquiry can be submitted.');changed.value='';}
+    }
+    photosInput.addEventListener('change',()=>validateUploads(photosInput));
+    drawingInput.addEventListener('change',()=>validateUploads(drawingInput));
+    const calculatorDetails=document.getElementById('calculator-details');
+    const params=new URLSearchParams(window.location.search);
+    const handoff=params.get('calculator-details');
+    if(handoff){
+      calculatorDetails.value=handoff;
+      const description=document.getElementById('description');
+      description.value=handoff;
+      const serviceSelectForHandoff=document.getElementById('service');
+      serviceSelectForHandoff.value=handoff.includes('Product: Double-glazed sealed unit')?'Replacement double-glazed unit (customer measurements)':'Glazing';
+      if(serviceSelectForHandoff.value==='Replacement double-glazed unit (customer measurements)'){
+        const widthMatch=handoff.match(/Dimensions:\s*(\d+)\s*[×x]\s*(\d+)\s*mm/i);
+        if(widthMatch){document.getElementById('unit-width').value=widthMatch[1];document.getElementById('unit-height').value=widthMatch[2];}
+      }
+      document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+    }
     const serviceSelect=document.getElementById('service'),unitDetails=document.getElementById('unit-details'),measurementConsent=document.getElementById('measurement-disclaimer-consent');
     function updateUnitDetails(){const show=serviceSelect.value==='Replacement double-glazed unit (customer measurements)';unitDetails.hidden=!show;measurementConsent.required=show;}
     serviceSelect.addEventListener('change',updateUnitDetails);
